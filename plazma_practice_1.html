@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プラズマ物理 対策問題集</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { bm: ['\\boldsymbol{#1}', 1] }
+  },
+  options: { enableMenu: false },
+  startup: {
+    pageReady() {
+      return MathJax.startup.defaultPageReady().then(() => {
+        window.__mjReady = true;
+        return MathJax.typesetPromise();
+      });
+    }
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+Antique:wght@500;700&family=JetBrains+Mono:wght@500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#10141c; --panel:#171c27; --panel2:#1d2433; --ink:#e7ecf3; --ink-dim:#9aa6b8;
+    --line:#2a3346; --field:#3d7bd6; --flux:#43c59e; --flux-dim:#1f6e56; --radius:14px;
+  }
+  body{font-family:'Noto Sans JP',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(circle at 15% -10%, rgba(61,123,214,.10), transparent 40%),radial-gradient(circle at 90% 0%, rgba(67,197,158,.08), transparent 35%);min-height:100vh}
+  .wrap{max-width:880px;margin:0 auto;padding:2rem 1.1rem 5rem}
+  header{margin-bottom:1.4rem}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--field);text-transform:uppercase}
+  h1{font-family:'Zen Kaku Gothic Antique',sans-serif;font-weight:700;font-size:29px;margin:.25rem 0 .15rem;line-height:1.25}
+  .sub{color:var(--ink-dim);font-size:13.5px}
+  .progress-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1.1rem;margin:1.2rem 0 1rem;display:flex;align-items:center;gap:1rem}
+  .ring{position:relative;width:52px;height:52px;flex-shrink:0}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--flux)}
+  .progress-text{font-size:13px;color:var(--ink-dim)}
+  .progress-text b{color:var(--ink)}
+  .reset{margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink-dim);font-size:11.5px;padding:5px 12px;border-radius:99px;cursor:pointer;font-family:inherit;transition:.15s}
+  .reset:hover{border-color:var(--field);color:var(--ink)}
+  .filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.3rem}
+  .chip{font-size:12.5px;font-family:inherit;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink-dim);cursor:pointer;transition:.15s;white-space:nowrap}
+  .chip:hover{color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--field);border-color:var(--field);color:#fff}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:1.1rem;overflow:hidden}
+  .card.done{border-color:var(--flux-dim)}
+  .card-head{display:flex;align-items:flex-start;gap:.8rem;padding:1.05rem 1.2rem .4rem}
+  .qnum{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--bg);background:var(--field);border-radius:7px;padding:3px 8px;flex-shrink:0;margin-top:3px}
+  .card.done .qnum{background:var(--flux);color:#06241b}
+  .qtitle{font-family:'Zen Kaku Gothic Antique',sans-serif;font-weight:700;font-size:18px;flex:1}
+  .tag{font-size:10.5px;font-family:'JetBrains Mono',monospace;color:var(--ink-dim);border:1px solid var(--line);border-radius:99px;padding:2px 9px;align-self:center;white-space:nowrap}
+  .card-body{padding:0 1.2rem 1.1rem}
+  .setup{font-size:14.5px;margin:.3rem 0 .6rem}
+  ol.subq{list-style:none;counter-reset:sq;margin:.4rem 0 0}
+  ol.subq li{counter-increment:sq;position:relative;padding:.32rem 0 .32rem 2rem;font-size:14px;color:#d4dbe7}
+  ol.subq li::before{content:"("counter(sq)")";position:absolute;left:0;top:.32rem;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--field)}
+  .actions{display:flex;gap:.6rem;align-items:center;margin-top:1rem;flex-wrap:wrap}
+  .btn{font-family:inherit;font-size:13px;border-radius:9px;padding:8px 16px;cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--ink);transition:.15s;font-weight:500}
+  .btn:hover{border-color:var(--field)}
+  .btn-sol[aria-expanded="true"]{background:var(--field);border-color:var(--field);color:#fff}
+  .check{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-dim);cursor:pointer;user-select:none;margin-left:auto}
+  .check input{appearance:none;width:18px;height:18px;border:1.5px solid var(--line);border-radius:5px;cursor:pointer;position:relative;transition:.15s}
+  .check input:checked{background:var(--flux);border-color:var(--flux)}
+  .check input:checked::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#06241b;font-size:12px;font-weight:700}
+  .solution{display:none;margin-top:.9rem;border-top:1px dashed var(--line);padding-top:.9rem}
+  .solution.open{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .sol-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em;color:var(--flux);text-transform:uppercase;margin-bottom:.5rem}
+  .sol-step{font-size:13.5px;color:#cfd7e3;margin:.55rem 0;padding-left:1.5rem;position:relative}
+  .sol-step b{color:var(--flux);font-weight:700}
+  .sol-step::before{content:"▸";position:absolute;left:.3rem;color:var(--flux-dim)}
+  mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  .empty{text-align:center;color:var(--ink-dim);padding:3rem 1rem;font-size:14px}
+  footer{text-align:center;color:var(--ink-dim);font-size:12px;margin-top:2.5rem;line-height:1.7}
+  @media(max-width:520px){h1{font-size:23px}.qtitle{font-size:16px}.tag{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">PLASMA PHYSICS // EXAM PREP</div>
+    <h1>プラズマ物理 対策問題集</h1>
+    <div class="sub">全14問 ── 過去問形式・導出重視・詳細解答つき</div>
+  </header>
+
+  <div class="progress-card">
+    <div class="ring">
+      <svg width="52" height="52">
+        <circle cx="26" cy="26" r="22" fill="none" stroke="var(--line)" stroke-width="5"/>
+        <circle id="ringFill" cx="26" cy="26" r="22" fill="none" stroke="var(--flux)" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="138.2"/>
+      </svg>
+      <div class="val" id="ringVal">0%</div>
+    </div>
+    <div class="progress-text">習得 <b id="doneCount">0</b> / <span id="totalCount">14</span><br><span id="byField" style="font-size:12px"></span></div>
+    <button class="reset" id="resetBtn">進捗をリセット</button>
+  </div>
+
+  <div class="filters" id="filters"></div>
+  <div id="list"></div>
+
+  <footer>数値係数や符号は規格化・座標の取り方で変わり得ます。導出の筋道の確認用。<br>進捗はページを開いている間のみ保持されます。</footer>
+</div>
+
+<script>
+const FIELDS = {
+  single: {label:'単粒子・ドリフト'},
+  kinetic:{label:'運動論'},
+  wave:   {label:'波動・不安定性'},
+  mhd:    {label:'MHD'},
+};
+
+const PROBLEMS = [
+{n:1, field:'single', title:'サイクロトロン運動',
+ setup:`一様な磁場 \\(\\boldsymbol{B}=B_0\\boldsymbol{e}_z\\) 中で、質量 \\(m\\)、電荷 \\(q\\) の荷電粒子の運動を考える。ここで \\(\\boldsymbol{e}_z\\) は \\(z\\) 方向の単位ベクトルを表す。`,
+ subs:[
+  `運動方程式を書き、初速度が \\(xy\\) 平面内にある場合の運動を導出せよ。`,
+  `得られた解から、粒子のサイクロトロン半径とサイクロトロン周波数を求めよ。`,
+  `上記の状態に電場 \\(\\boldsymbol{E}=E_0\\boldsymbol{e}_x\\) を加えたとき、電場によるドリフト速度を求めよ。`],
+ sol:[
+  `<b>(1) 成分分解。</b>\\(m\\dot{\\boldsymbol{v}}=q\\boldsymbol{v}\\times\\boldsymbol{B}\\)。\\(\\boldsymbol{v}\\times\\boldsymbol{B}=(v_yB_0,-v_xB_0,0)\\) より \\(\\dot v_x=\\omega_cv_y,\\ \\dot v_y=-\\omega_cv_x,\\ \\dot v_z=0\\)（\\(\\omega_c\\equiv qB_0/m\\)）。`,
+  `<b>(1) 解く。</b>1式を微分して2式を代入：\\(\\ddot v_x=-\\omega_c^2v_x\\)（単振動）。初期条件 \\(\\boldsymbol{v}(0)=(0,v_\\perp,0)\\) で \\[v_x=v_\\perp\\sin\\omega_ct,\\quad v_y=v_\\perp\\cos\\omega_ct.\\] 積分して \\(x=\\frac{v_\\perp}{\\omega_c}(1-\\cos\\omega_ct),\\ y=\\frac{v_\\perp}{\\omega_c}\\sin\\omega_ct\\)：半径 \\(v_\\perp/\\omega_c\\) の円運動。検算：\\(v_x^2+v_y^2=v_\\perp^2\\)（磁場は仕事をしない）。`,
+  `<b>(2)</b> \\[\\omega_c=\\frac{qB_0}{m},\\qquad \\rho=\\frac{v_\\perp}{\\omega_c}=\\frac{mv_\\perp}{qB_0}.\\] 強い磁場・軽い粒子ほど速く小さく回る。`,
+  `<b>(3) 一般ドリフト公式。</b>\\(\\boldsymbol{v}_d=\\dfrac{\\boldsymbol{F}\\times\\boldsymbol{B}}{qB^2}\\) に \\(\\boldsymbol{F}=q\\boldsymbol{E}\\)：\\[\\boldsymbol{v}_E=\\frac{\\boldsymbol{E}\\times\\boldsymbol{B}}{B^2}=\\frac{E_0}{B_0}(\\boldsymbol{e}_x\\times\\boldsymbol{e}_z)=-\\frac{E_0}{B_0}\\boldsymbol{e}_y.\\] \\(q\\) が消えるので、イオンも電子も同方向・同速度（電流を作らない）。`]},
+
+{n:2, field:'single', title:'一般の力によるドリフトと分極ドリフト',
+ setup:`一様磁場 \\(\\boldsymbol{B}=B_0\\boldsymbol{e}_z\\) 中の荷電粒子に、磁場に垂直な力 \\(\\boldsymbol{F}\\) が加わる場合を考える。`,
+ subs:[
+  `速度を旋回成分とドリフト成分に分けることで、一般ドリフト公式 \\(\\boldsymbol{v}_d=\\dfrac{\\boldsymbol{F}\\times\\boldsymbol{B}}{qB^2}\\) を導け。`,
+  `電場がゆっくり時間変化する（\\(|\\dot E/E|\\ll\\omega_c\\)）とき、\\(E\\times B\\) ドリフトに加えて現れる分極ドリフト \\(\\boldsymbol{v}_p=\\dfrac{m}{qB^2}\\dfrac{d\\boldsymbol{E}_\\perp}{dt}\\) を導け。`,
+  `分極ドリフトが電流（分極電流）を運ぶ理由を、\\(E\\times B\\) ドリフトとの違いに注目して述べよ。`],
+ sol:[
+  `<b>(1)</b> \\(\\boldsymbol{v}=\\boldsymbol{v}_g+\\boldsymbol{v}_d\\)（\\(\\boldsymbol{v}_d\\)＝定数）を \\(m\\dot{\\boldsymbol{v}}=q\\boldsymbol{v}\\times\\boldsymbol{B}+\\boldsymbol{F}\\) に代入：\\[m\\dot{\\boldsymbol{v}}_g=q\\boldsymbol{v}_g\\times\\boldsymbol{B}+(q\\boldsymbol{v}_d\\times\\boldsymbol{B}+\\boldsymbol{F}).\\] 括弧＝0を要求し、両辺に \\(\\times\\boldsymbol{B}\\)。三重積 \\((\\boldsymbol{v}_d\\times\\boldsymbol{B})\\times\\boldsymbol{B}=-B^2\\boldsymbol{v}_d\\)（\\(\\boldsymbol{v}_d\\perp\\boldsymbol{B}\\)）より \\[\\boldsymbol{v}_d=\\frac{\\boldsymbol{F}\\times\\boldsymbol{B}}{qB^2}.\\]`,
+  `<b>(2)</b> \\(\\boldsymbol{v}_E=\\boldsymbol{E}\\times\\boldsymbol{B}/B^2\\) が時間変化すると、\\(\\boldsymbol{v}_E\\) と共に動く系は加速系となり慣性力 \\(\\boldsymbol{F}=-m\\dot{\\boldsymbol{v}}_E\\) が働く。一般公式に代入：\\[\\boldsymbol{v}_p=\\frac{-m\\dot{\\boldsymbol{v}}_E\\times\\boldsymbol{B}}{qB^2}=-\\frac{m}{qB^4}\\big(\\dot{\\boldsymbol{E}}\\times\\boldsymbol{B}\\big)\\times\\boldsymbol{B}=\\frac{m}{qB^2}\\frac{d\\boldsymbol{E}_\\perp}{dt}.\\]（\\((\\dot{\\boldsymbol{E}}\\times\\boldsymbol{B})\\times\\boldsymbol{B}=-B^2\\dot{\\boldsymbol{E}}_\\perp\\) を使用。）`,
+  `<b>(3)</b> \\(E\\times B\\) は \\(q,m\\) を含まず全粒子が同速 → 電流ゼロ。分極ドリフトは \\(m/q\\) に比例：イオンと電子で<b>向きが逆</b>、大きさは質量比でイオンが圧倒的 → 正味の電流（分極電流）が流れる。静電ポテンシャルで書くと \\(\\boldsymbol{v}_p=-\\frac{m}{qB^2}\\nabla_\\perp\\dot\\phi\\)。ドリフト波（第13〜14問）で渦度の時間発展を担う。`]},
+
+{n:3, field:'single', title:'曲がった磁場と遠心力ドリフト',
+ setup:`磁力線が曲率をもつ磁場中を、磁力線に沿って速度 \\(v_\\parallel\\) で運動する粒子を考える。磁場の単位ベクトルを \\(\\boldsymbol{b}=\\boldsymbol{B}/B\\) とする。`,
+ subs:[
+  `見かけの遠心力が \\(\\boldsymbol{F}=-mv_\\parallel^2(\\boldsymbol{b}\\cdot\\nabla)\\boldsymbol{b}\\) で与えられることを、\\(d\\boldsymbol{b}/dt\\) を評価して示せ。`,
+  `この遠心力による曲率ドリフト速度を求めよ。`,
+  `トーラス状のプラズマにおいて、曲率ドリフトが引き起こす閉じ込めの問題と、その解決法を説明せよ。`],
+ sol:[
+  `<b>(1)</b> 粒子は磁力線に沿って走るので、粒子が感じる \\(\\boldsymbol{b}\\) の変化率は \\[\\frac{d\\boldsymbol{b}}{dt}=\\frac{\\boldsymbol{b}(\\boldsymbol{x}+v_\\parallel\\boldsymbol{b}\\Delta t)-\\boldsymbol{b}(\\boldsymbol{x})}{\\Delta t}=v_\\parallel(\\boldsymbol{b}\\cdot\\nabla)\\boldsymbol{b}.\\] \\((\\boldsymbol{b}\\cdot\\nabla)\\boldsymbol{b}\\) は曲率ベクトル（大きさ \\(1/R_c\\)、曲率中心向き）。回転する粒子に働く見かけの遠心力は外向きで \\(\\boldsymbol{F}=-mv_\\parallel^2(\\boldsymbol{b}\\cdot\\nabla)\\boldsymbol{b}\\)（大きさ \\(mv_\\parallel^2/R_c\\)）。`,
+  `<b>(2)</b> 一般公式に代入：\\[\\boldsymbol{v}_R=\\frac{\\boldsymbol{F}\\times\\boldsymbol{B}}{qB^2}=-\\frac{mv_\\parallel^2}{qB^2}(\\boldsymbol{b}\\cdot\\nabla)\\boldsymbol{b}\\times\\boldsymbol{B}.\\]`,
+  `<b>(3) 問題：</b>\\(\\boldsymbol{v}_R\\propto1/q\\) → イオンと電子が逆向き（トーラスの上下）にドリフト → 電荷分離 → 縦電場 \\(\\boldsymbol{E}\\) → その \\(\\boldsymbol{E}\\times\\boldsymbol{B}\\) ドリフトは電荷に依らず<b>外向き</b> → プラズマ全体が外壁へ。<b>解決：</b>磁力線をひねる（回転変換）。1本の磁力線が上下を交互に通れば、電子が磁力線沿いに走って電荷を短絡し、電場が立たない。ひねりをプラズマ電流で作るのがトカマク、外部コイルで作るのがヘリカル。`]},
+
+{n:4, field:'kinetic', title:'デバイ遮蔽',
+ setup:`熱平衡状態のプラズマを考える。イオン密度は \\(n_i=n_0\\)、電子密度はボルツマン分布 \\(n_e=n_0\\exp(e\\phi/T)\\) で与えられるとする。ここで \\(n_0\\) は定数、\\(\\phi\\) は静電ポテンシャル、\\(T\\) は電子温度である。`,
+ subs:[
+  `電荷 \\(q\\) を持つ点電荷がプラズマ中に存在する場合を考える。ポアソン方程式から導かれる次の式を示し、\\(\\lambda_D\\) の具体的な表式を求めよ。\\[\\Big(\\nabla^2-\\frac{1}{\\lambda_D^2}\\Big)\\phi=-\\frac{q}{\\epsilon_0}\\delta(\\boldsymbol{r}).\\]`,
+  `電位分布が \\(\\phi(r)\\propto\\dfrac1r e^{-r/\\lambda_D}\\) となることを示し、電位が「遮蔽」される理由を物理的に説明せよ。`],
+ sol:[
+  `<b>(1) ポアソン方程式。</b>\\(-\\epsilon_0\\nabla^2\\phi=e(n_i-n_e)+q\\delta(\\boldsymbol{r})\\)。弱い場 \\(e\\phi\\ll T\\) で線形化：\\(n_e\\simeq n_0(1+e\\phi/T)\\) → \\(n_i-n_e\\simeq-n_0e\\phi/T\\)。代入して \\[\\Big(\\nabla^2-\\frac{1}{\\lambda_D^2}\\Big)\\phi=-\\frac{q}{\\epsilon_0}\\delta(\\boldsymbol{r}),\\qquad \\lambda_D=\\sqrt{\\frac{\\epsilon_0T}{n_0e^2}}.\\]（イオンも応答するなら \\(1/\\lambda_D^2=\\frac{n_0e^2}{\\epsilon_0}(1/T_e+1/T_i)\\)。）`,
+  `<b>(2) 球対称解。</b>\\(\\phi=g(r)/r\\) と置くと \\(r>0\\) で \\(g''=g/\\lambda_D^2\\)。有界解 \\(g=g_0e^{-r/\\lambda_D}\\)。\\(r\\to0\\) で裸のクーロン電位に一致する条件から \\(g_0=q/4\\pi\\epsilon_0\\)：\\[\\phi(r)=\\frac{q}{4\\pi\\epsilon_0r}e^{-r/\\lambda_D}.\\]`,
+  `<b>(2) 物理。</b>点電荷の周囲に反対符号の粒子が集まり（同符号は避け）、電荷雲が元の電場を打ち消す。\\(\\lambda_D\\) より遠方では電位が指数的に消える。これはデバイ球内の \\(n\\lambda_D^3\\gg1\\) 個の粒子による<b>集団的</b>遮蔽であり、プラズマの準中性を支える仕組み。`]},
+
+{n:5, field:'kinetic', title:'熱平衡分布（Maxwell分布）の導出',
+ setup:`空間一様・時間変化のないプラズマの速度分布関数 \\(f(\\boldsymbol{v})\\) を、エントロピー最大化の原理から求める。`,
+ subs:[
+  `速度空間をセルに分け、各セルの粒子数を \\(f(j)\\) とするとき、状態数 \\(W\\) とエントロピー \\(S=\\ln W\\) を書き、スターリングの公式を用いて \\(S=-\\int f\\ln f\\,d\\boldsymbol{v}\\) を示せ。`,
+  `粒子数 \\(N\\) とエネルギー \\(\\mathcal{E}=\\int(\\frac12mv^2+q\\phi)f\\,d\\boldsymbol{v}\\) を拘束条件として、ラグランジュ未定乗数法により \\(f\\) の関数形を導け。`,
+  `規格化を行い、Maxwell分布を導け。`],
+ sol:[
+  `<b>(1)</b> \\(N\\) 個をセルに割り振る場合の数 \\(W=\\dfrac{N!}{\\prod_jf(j)!}\\)。\\(S=\\ln N!-\\sum_j\\ln f(j)!\\)。スターリング \\(\\ln x!\\simeq x\\ln x-x\\) と \\(\\sum_jf(j)=N\\) より \\(S=-\\sum_jf(j)\\ln f(j)+\\text{const}\\)。連続極限で \\(S=-\\int f\\ln f\\,d\\boldsymbol{v}\\)。`,
+  `<b>(2)</b> \\(\\delta[S+\\lambda_1N+\\lambda_2\\mathcal{E}]=0\\)。\\(f\\) についての変分から被積分の係数＝0：\\[-\\ln f-1+\\lambda_1+\\lambda_2\\Big(\\tfrac12mv^2+q\\phi\\Big)=0\\ \\Rightarrow\\ f=C\\exp\\Big[\\lambda_2\\Big(\\tfrac12mv^2+q\\phi\\Big)\\Big].\\] 熱力学関係 \\(\\partial S/\\partial\\mathcal{E}=1/T\\) より \\(\\lambda_2=-1/T\\)：ボルツマン因子。`,
+  `<b>(3)</b> \\(\\int f\\,d^3v=n\\) をガウス積分 \\(\\int e^{-mv^2/2T}d^3v=(2\\pi T/m)^{3/2}\\) で評価して \\[f(\\boldsymbol{v})=n\\Big(\\frac{m}{2\\pi T}\\Big)^{3/2}\\exp\\Big(-\\frac{mv^2}{2T}\\Big).\\] ポテンシャル中では \\(n\\propto e^{-q\\phi/T}\\)（電子なら \\(n_e\\propto e^{e\\phi/T}\\)）となり、第4問のボルツマン応答が正当化される。`]},
+{n:6, field:'wave', title:'プラズマ振動（Langmuir振動）',
+ setup:`一様・無磁場のプラズマを考える。イオンは動かない背景とし、電子流体の連続の式・運動方程式・ポアソン方程式から出発する（冷たい電子：圧力なし）。`,
+ subs:[
+  `基礎方程式を線形化し、揺らぎ \\(\\propto e^{-i\\omega t+ikx}\\) に対する分散関係 \\(\\omega=\\omega_p\\) を導け。`,
+  `プラズマ振動の復元力は何か。ばね振動との対応で説明せよ。`,
+  `電子温度を入れると分散関係がどう変わるか述べよ（Bohm–Gross分散）。`],
+ sol:[
+  `<b>(1) 基礎方程式：</b>\\(\\partial_tn_e+\\partial_x(n_eu)=0\\)、\\(m\\partial_tu=-eE\\)、\\(\\epsilon_0\\partial_xE=e(n_0-n_e)\\)。線形化（\\(n_e=n_0+\\tilde n\\)）：\\[\\partial_t\\tilde n+n_0\\partial_x\\tilde u=0,\\quad m\\partial_t\\tilde u=-e\\tilde E,\\quad \\epsilon_0\\partial_x\\tilde E=-e\\tilde n.\\]`,
+  `<b>(1) フーリエ化して消去：</b>\\(-i\\omega\\tilde n+ikn_0\\tilde u=0\\)、\\(-i\\omega m\\tilde u=-e\\tilde E\\)、\\(ik\\epsilon_0\\tilde E=-e\\tilde n\\)。順に代入すると \\[\\omega^2=\\frac{n_0e^2}{\\epsilon_0m}\\equiv\\omega_p^2.\\] \\(k\\) に依らない：群速度0の「その場振動」。`,
+  `<b>(2)</b> 電子の塊が変位すると、取り残されたイオンとの間に電場が立ち、電子を引き戻す。復元力＝この静電場。行き過ぎてはね返る、を繰り返すバネ振動で、固有振動数が \\(\\omega_p\\)。`,
+  `<b>(3)</b> 電子圧力（温度）が復元力に加わり \\[\\omega^2=\\omega_p^2+3k^2v_{te}^2\\]（Bohm–Gross）。\\(k\\) 依存が付いて伝搬する波（ラングミュア波）になる。この波が実は減衰する、というのが第7問（ランダウ減衰）。`]},
+
+{n:7, field:'wave', title:'ラングミュア波とランダウ減衰',
+ setup:`1次元における一様プラズマ中のラングミュア波を考える。イオン・電子それぞれの位相空間分布 \\(f_i,f_e\\) は次のように与えられる：\\[f_i=f_0,\\qquad \\partial_tf_e+v\\partial_xf_e+\\frac{e}{m}\\partial_x\\phi\\,\\frac{\\partial f_e}{\\partial v}=0,\\] ここで \\(f_0\\) は空間一様なマクスウェル分布である。`,
+ subs:[
+  `電子分布が \\(f_e=f_0+\\tilde f\\) と揺らぐとして線形化し、\\(\\tilde f\\) の従う方程式を導け。`,
+  `ポアソン方程式と連立し、次の分散関係を導け。\\[\\Big[1-\\frac{e^2}{\\epsilon_0mk^2}\\int_{-\\infty}^{\\infty}\\frac{\\partial_vf_0}{v-\\omega/k}dv\\Big]\\phi_k=0.\\]`,
+  `速度空間積分の被積分関数の特異点から生じるランダウ減衰の物理機構を説明せよ。`],
+ sol:[
+  `<b>(1)</b> \\(f_e=f_0+\\tilde f\\) を代入し1次のみ残す。\\(f_0\\) は空間一様（\\(\\partial_xf_0=0\\)）、\\(\\partial_x\\phi\\cdot\\partial_v\\tilde f\\) は2次で捨てる：\\[\\partial_t\\tilde f+v\\partial_x\\tilde f+\\frac{e}{m}\\partial_x\\phi\\,\\frac{\\partial f_0}{\\partial v}=0.\\]`,
+  `<b>(2)</b> \\(\\tilde f,\\phi\\propto e^{-i\\omega t+ikx}\\)：\\[(-i\\omega+ikv)\\tilde f_k+\\frac{e}{m}ik\\phi_k\\,\\partial_vf_0=0\\ \\Rightarrow\\ \\tilde f_k=-\\frac{e}{m}\\frac{\\partial_vf_0}{v-\\omega/k}\\phi_k.\\] ポアソン \\(-\\epsilon_0k^2\\phi_k=-e\\int\\tilde f_k\\,dv\\) に代入し \\(\\phi_k\\) でくくると与式。角括弧＝0が分散関係。`,
+  `<b>(3) 特異点の意味。</b>\\(v=\\omega/k\\)（位相速度）で走る粒子は波に乗り続け、エネルギーを交換し続けられる共鳴粒子。ランダウの処方（極を下から回る）で積分は主値＋\\(i\\pi\\partial_vf_0|_{v=\\omega/k}\\) に分かれ、この虚部が \\(\\omega\\) に減衰率 \\(\\gamma\\propto\\partial_vf_0|_{\\omega/k}\\) を与える。`,
+  `<b>(3) 物理機構。</b>波よりわずかに遅い粒子は波に押されて加速（波からエネルギーを奪う）、わずかに速い粒子は減速（波に渡す）。Maxwell分布では遅い粒子の方が多い（\\(\\partial_vf_0<0\\)）ので差し引き波が損 → 衝突ゼロでも減衰。逆に \\(\\partial_vf_0>0\\) となる分布（ビーム）では波が成長する（逆ランダウ＝運動論的不安定性）。`]},
+
+{n:8, field:'wave', title:'電磁波のプラズマ中の伝搬',
+ setup:`一様な無磁場プラズマ中を伝搬する横波の電磁波を考える。電子の運動方程式と Maxwell 方程式から出発する。`,
+ subs:[
+  `分散関係 \\(\\omega^2=\\omega_p^2+k^2c^2\\) を導け。`,
+  `位相速度と群速度を求め、\\(v_pv_g=c^2\\) を示せ。`,
+  `この電磁波が伝搬できる条件を述べ、\\(\\omega<\\omega_p\\) で何が起こるか、応用例とともに説明せよ。`],
+ sol:[
+  `<b>(1)</b> 電子：\\(m\\partial_t\\tilde{\\boldsymbol{u}}=-e\\tilde{\\boldsymbol{E}}\\)、電流 \\(\\tilde{\\boldsymbol{j}}=-n_0e\\tilde{\\boldsymbol{u}}=\\frac{n_0e^2}{-i\\omega m}\\tilde{\\boldsymbol{E}}\\)。Maxwellから（横波 \\(\\nabla\\cdot\\boldsymbol{E}=0\\)）\\[-\\nabla^2\\boldsymbol{E}=-\\mu_0\\partial_t\\boldsymbol{j}-\\frac{1}{c^2}\\partial_t^2\\boldsymbol{E}.\\] フーリエ化して \\(\\tilde{\\boldsymbol{j}}\\) を消去：\\(k^2c^2=\\omega^2-\\omega_p^2\\)、すなわち \\(\\omega^2=\\omega_p^2+k^2c^2\\)。`,
+  `<b>(2)</b> \\[v_p=\\frac{\\omega}{k}=\\frac{c}{\\sqrt{1-\\omega_p^2/\\omega^2}}>c,\\qquad v_g=\\frac{d\\omega}{dk}=c\\sqrt{1-\\omega_p^2/\\omega^2}<c.\\] 積は \\(v_pv_g=c^2\\)。位相速度は模様の速さなので \\(c\\) 超えOK、情報は \\(v_g<c\\) で運ばれる。`,
+  `<b>(3)</b> 伝搬条件 \\(k^2>0\\iff\\omega>\\omega_p\\)。\\(\\omega<\\omega_p\\) では \\(k\\) が純虚数 → 波は指数減衰し反射される（遮断）。電子が場に追随して打ち消せる低周波は締め出され、追随できない高周波は素通り。応用：電離層によるAMラジオの反射、反射計によるプラズマ密度計測。`]},
+
+{n:9, field:'wave', title:'ドリフト波（規格化方程式）',
+ setup:`密度勾配が存在する磁場プラズマにおけるドリフト波を考える。磁場方向を \\(z\\)、密度勾配を \\(x\\) 方向にとる。揺らぎの周波数がイオンサイクロトロン周波数より十分低い場合、流体運動をドリフト近似することで、密度 \\(n\\) と静電ポテンシャル \\(\\phi\\) は次を満たす：\\[\\partial_tn+\\boldsymbol{v}_E\\cdot\\nabla n=\\alpha(\\phi-n),\\qquad \\partial_t\\nabla_\\perp^2\\phi+\\boldsymbol{v}_E\\cdot\\nabla\\nabla_\\perp^2\\phi=\\alpha(\\phi-n),\\] ここで \\(\\boldsymbol{v}_E=\\boldsymbol{e}_z\\times\\nabla_\\perp\\phi\\)、\\(\\alpha\\) は断熱係数。時間・空間はイオンサイクロトロン周波数・半径で、密度は背景密度、ポテンシャルは電子温度で規格化されている。`,
+ subs:[
+  `\\(n=n_0(x)+\\tilde n,\\ \\phi=\\tilde\\phi\\) と揺らぐとき、\\(\\tilde n\\) の満たす線形化方程式を導け。`,
+  `ドリフト波の分散関係を求めよ。`,
+  `密度勾配が存在する場合、ドリフト波の成長が不可避であることを説明せよ。`],
+ sol:[
+  `<b>(1)</b> \\(\\boldsymbol{v}_E\\) は1次なので \\(\\boldsymbol{v}_E\\cdot\\nabla n\\) の1次は背景勾配との積のみ：\\((\\boldsymbol{e}_z\\times\\nabla\\tilde\\phi)\\cdot\\nabla n_0=-\\partial_xn_0\\,\\partial_y\\tilde\\phi\\)。よって \\[\\partial_t\\tilde n-\\frac{\\partial n_0}{\\partial x}\\partial_y\\tilde\\phi=\\alpha(\\tilde\\phi-\\tilde n).\\] ポテンシャル側も同様に \\(\\partial_t\\nabla_\\perp^2\\tilde\\phi=\\alpha(\\tilde\\phi-\\tilde n)\\)（\\(\\nabla_\\perp^2\\) の背景はゼロ）。`,
+  `<b>(2)</b> \\(\\propto e^{-i\\omega t+ik_yy}\\)、\\(\\kappa\\equiv-\\partial_x\\ln n_0\\)、ドリフト周波数 \\(\\omega_*=k_y\\kappa\\) とおく。2式は \\[-i\\omega\\tilde n_k+ik_y\\kappa\\tilde\\phi_k\\cdot(-1)^{\\text{符号は規格化次第}}=\\alpha(\\tilde\\phi_k-\\tilde n_k),\\quad i\\omega k_\\perp^2\\tilde\\phi_k=\\alpha(\\tilde\\phi_k-\\tilde n_k).\\] \\(\\tilde n_k\\) を消去すると \\(\\omega\\) の2次方程式。断熱極限 \\(\\alpha\\to\\infty\\)（\\(\\tilde n\\to\\tilde\\phi\\)）で \\[\\omega\\simeq\\frac{\\omega_*}{1+k_\\perp^2}.\\]`,
+  `<b>(3)</b> \\(\\alpha\\) が有限だと \\(\\tilde n\\) と \\(\\tilde\\phi\\) の間に位相差が生じ、分散関係の解に正の虚部 \\(\\gamma>0\\) が現れる（抵抗性ドリフト波不安定性）。\\(\\gamma\\) は \\(\\omega_*\\)（すなわち勾配 \\(\\kappa\\)）に比例するので、密度勾配がある限り \\(\\omega_*\\neq0\\) で成長は避けられない。閉じ込め（勾配の維持）と安定性が原理的に両立しない ── これが「普遍不安定性」の名の由来。`]},
+{n:10, field:'wave', title:'Hasegawa–Wakatani モデルの導出',
+ setup:`電荷中性 \\(n_e=n_i=n\\) の二流体モデルから、ドリフト波を記述する閉じた方程式系を導く。磁場 \\(\\boldsymbol{B}=B_0\\boldsymbol{e}_z\\)（静電的）、背景密度勾配 \\(n_0(x)\\)。電子は等温 \\(p_e=nT\\)、イオンは冷たい（\\(p_i=0\\)）。電子の運動方程式には並行方向の衝突項 \\(-m_en\\nu u_{e\\parallel}\\) を含める。`,
+ subs:[
+  `イオンの運動方程式を \\(\\varepsilon\\sim\\omega/\\omega_{ci}\\) で摂動展開し、\\(\\boldsymbol{u}_i\\simeq\\frac1B\\boldsymbol{e}_z\\times\\nabla\\phi-\\frac{m_i}{eB^2}\\nabla_\\perp\\dot\\phi\\) を導け。`,
+  `電子の垂直・並行方向の力の釣り合いから、\\(\\boldsymbol{u}_{e\\perp}\\) と \\(u_{e\\parallel}\\) がいずれも \\(\\frac{e\\phi}{T}-N\\)（\\(N\\equiv\\ln n\\)）の勾配で駆動されることを示せ。`,
+  `電流保存 \\(\\nabla\\cdot\\boldsymbol{j}=0\\) と電子の連続の式から、\\(\\phi\\) と \\(N\\) の閉じた2本の方程式（Hasegawa–Wakataniモデル）を導け。`],
+ sol:[
+  `<b>(1)</b> \\(\\varepsilon^0\\)：\\(0=-e\\nabla\\phi+e\\boldsymbol{u}_i^{(0)}\\times\\boldsymbol{B}\\)。\\(\\boldsymbol{B}\\times\\) して \\(\\boldsymbol{u}_i^{(0)}=\\frac1B\\boldsymbol{e}_z\\times\\nabla\\phi\\)（\\(E\\times B\\)）。\\(\\varepsilon^1\\)：\\(m_i\\frac{d}{dt}\\boldsymbol{u}_i^{(0)}=e\\boldsymbol{u}_i^{(1)}\\times\\boldsymbol{B}\\)。左辺を評価して解くと \\(\\boldsymbol{u}_i^{(1)}=-\\frac{m_i}{eB^2}\\nabla_\\perp\\dot\\phi\\)（分極ドリフト）。合わせて与式。`,
+  `<b>(2) 垂直：</b>慣性を捨てた釣り合い \\(0=-T\\nabla_\\perp n+en\\nabla_\\perp\\phi-en\\boldsymbol{u}_e\\times\\boldsymbol{B}\\)。\\(en\\) で割り \\(\\frac1n\\nabla n=\\nabla N\\)：\\[\\boldsymbol{u}_{e\\perp}=\\frac{T}{eB}\\boldsymbol{e}_z\\times\\nabla_\\perp\\Big(\\frac{e\\phi}{T}-N\\Big).\\] <b>並行：</b>\\(0=-T\\nabla_\\parallel n+en\\nabla_\\parallel\\phi-m_en\\nu u_{e\\parallel}\\) より \\[u_{e\\parallel}=\\frac{T}{m_e\\nu}\\nabla_\\parallel\\Big(\\frac{e\\phi}{T}-N\\Big).\\] \\(\\frac{e\\phi}{T}-N\\) はボルツマン平衡（\\(N=e\\phi/T\\)）からのズレの指標。`,
+  `<b>(3) 渦度方程式：</b>イオンとの連続の式の差から \\(\\nabla\\cdot\\boldsymbol{j}=0\\)。垂直電流＝イオン分極ドリフト、並行電流＝電子並行流。発散をとって \\[\\frac{m_i}{eB^2}\\frac{d}{dt}\\nabla_\\perp^2\\phi=\\frac{T}{m_e\\nu}\\nabla_\\parallel^2\\Big(\\frac{e\\phi}{T}-N\\Big).\\] <b>密度方程式：</b>電子の連続の式に \\(\\boldsymbol{u}_e\\) を代入し \\(\\frac1n\\partial_tn=\\partial_tN\\)：\\[\\partial_tN+\\frac1B\\boldsymbol{e}_z\\times\\nabla\\phi\\cdot\\nabla N=\\frac{T}{m_e\\nu}\\nabla_\\parallel^2\\Big(\\frac{e\\phi}{T}-N\\Big).\\] 未知数 \\(\\phi,N\\) に方程式2本で閉じた。線形化＋フーリエ化すれば第9問の分散関係に接続する。断熱極限で \\(\\omega\\simeq\\omega_*/(1+k_\\perp^2\\rho_s^2)\\)、衝突有限で成長。`]},
+
+{n:11, field:'mhd', title:'交換型不安定性（Rayleigh–Taylor）',
+ setup:`重力 \\(\\boldsymbol{g}=-g\\boldsymbol{e}_z\\) 中の非圧縮流体を考える。背景密度は \\(z\\) に依存し \\(\\rho_0(z)\\)。基礎方程式は連続の式、運動方程式 \\(\\rho(\\partial_t+\\boldsymbol{u}\\cdot\\nabla)\\boldsymbol{u}=-\\nabla p+\\rho\\boldsymbol{g}\\)、非圧縮条件 \\(\\nabla\\cdot\\boldsymbol{u}=0\\)。`,
+ subs:[
+  `\\(\\rho=\\rho_0(z)+\\tilde\\rho,\\ \\boldsymbol{u}=\\tilde{\\boldsymbol{u}}\\) として線形化し、\\(\\tilde\\rho\\) と \\(\\tilde u_z\\) の結合方程式を導け。`,
+  `揺らぎを \\(\\propto e^{-i\\omega t+ikx}\\) と展開し、分散関係 \\(\\omega=\\sqrt{-\\rho_0'g/\\rho_0}\\) を導け。`,
+  `\\(\\rho_0'>0\\)（重い流体が上）のとき何が起こるか、\\(e^{-i\\omega t}\\) の形から説明せよ。プラズマではどんな状況がこれに対応するか。`],
+ sol:[
+  `<b>(1)</b> 連続の式（非圧縮で移流形になる）の1次：\\[\\partial_t\\tilde\\rho+\\tilde u_z\\rho_0'=0\\quad(\\rho_0'\\equiv d\\rho_0/dz).\\] 運動方程式の \\(z\\) 成分（圧力揺らぎを消去した最簡形）：\\[\\rho_0\\partial_t\\tilde u_z=-\\tilde\\rho g.\\]`,
+  `<b>(2)</b> \\(\\partial_t\\to-i\\omega\\)：\\(-i\\omega\\rho_k+\\rho_0'u_k=0\\)、\\(-i\\omega u_k+\\frac{g}{\\rho_0}\\rho_k=0\\)。行列の非自明解条件（行列式＝0）：\\[(-i\\omega)^2-\\frac{g\\rho_0'}{\\rho_0}=0\\ \\Rightarrow\\ \\omega=\\sqrt{-\\frac{\\rho_0'g}{\\rho_0}}.\\]`,
+  `<b>(3)</b> \\(\\rho_0'>0\\) なら根号内が負で \\(\\omega=i\\gamma\\)（純虚数）、\\(e^{-i\\omega t}=e^{\\gamma t}\\)：揺らぎが指数成長 → 重い流体と軽い流体が入れ替わる交換型不安定性。\\(\\rho_0'<0\\) なら \\(\\omega\\) 実数で安定な振動（内部重力波）。プラズマでは、実重力の代わりに<b>磁場曲率の遠心力</b>が実効重力になる：曲率の悪い側（凸側）に圧力・密度勾配があると同じ機構で不安定化する。非線形段階では混合＝乱流輸送。`]},
+
+{n:12, field:'mhd', title:'誘導方程式と磁束凍結',
+ setup:`電気抵抗 \\(\\eta\\) を持つプラズマを考える。オームの法則は \\(\\boldsymbol{E}+\\boldsymbol{U}\\times\\boldsymbol{B}=\\eta\\boldsymbol{j}\\) とする。`,
+ subs:[
+  `Maxwell方程式と組み合わせて、誘導方程式 \\(\\partial_t\\boldsymbol{B}=\\nabla\\times(\\boldsymbol{U}\\times\\boldsymbol{B})+\\frac{\\eta}{\\mu_0}\\nabla^2\\boldsymbol{B}\\) を導け。`,
+  `磁気レイノルズ数 \\(R_m\\) を定義し、\\(R_m\\ll1\\)、\\(R_m\\to\\infty\\) の各極限で磁場がどう振る舞うか述べよ。`,
+  `理想MHD（\\(R_m\\to\\infty\\)）で、流体とともに動く面を貫く磁束 \\(\\Phi=\\int\\boldsymbol{B}\\cdot d\\boldsymbol{S}\\) が保存することを示せ。`],
+ sol:[
+  `<b>(1)</b> \\(\\boldsymbol{E}=\\eta\\boldsymbol{j}-\\boldsymbol{U}\\times\\boldsymbol{B}\\)、\\(\\boldsymbol{j}=\\frac{1}{\\mu_0}\\nabla\\times\\boldsymbol{B}\\) をファラデー \\(\\partial_t\\boldsymbol{B}=-\\nabla\\times\\boldsymbol{E}\\) に代入。\\(\\nabla\\times(\\nabla\\times\\boldsymbol{B})=-\\nabla^2\\boldsymbol{B}\\)（\\(\\nabla\\cdot\\boldsymbol{B}=0\\)）を使って \\[\\partial_t\\boldsymbol{B}=\\nabla\\times(\\boldsymbol{U}\\times\\boldsymbol{B})+\\frac{\\eta}{\\mu_0}\\nabla^2\\boldsymbol{B}.\\]`,
+  `<b>(2)</b> 移流項/拡散項 \\(\\sim\\dfrac{UB/L}{\\eta B/\\mu_0L^2}\\)：\\[R_m=\\frac{\\mu_0UL}{\\eta}.\\] \\(R_m\\ll1\\)：拡散支配。磁場は時間 \\(\\tau_\\eta=\\mu_0L^2/\\eta\\) で染み出し減衰。\\(R_m\\to\\infty\\)：移流のみ＝理想MHD、磁場は流体に運ばれる。`,
+  `<b>(3)</b> 磁束の変化＝場自身の変化＋面が動いて掃く分：\\[\\frac{d\\Phi}{dt}=\\int_S\\partial_t\\boldsymbol{B}\\cdot d\\boldsymbol{S}-\\oint_C(\\boldsymbol{U}\\times\\boldsymbol{B})\\cdot d\\boldsymbol{l}.\\] 第2項をストークスで面積分に直すと \\[\\frac{d\\Phi}{dt}=\\int_S\\Big[\\partial_t\\boldsymbol{B}-\\nabla\\times(\\boldsymbol{U}\\times\\boldsymbol{B})\\Big]\\cdot d\\boldsymbol{S}=0.\\] 磁力線はプラズマに凍りつく（frozen-in）。プラズマを動かせば磁場も付いてくる／磁場を曲げればプラズマが引っ張られる ── Alfvén波の前提。`]},
+
+{n:13, field:'mhd', title:'理想MHDの波動（音波・Alfvén波）',
+ setup:`一様な背景 \\(\\rho_0,\\ p_0,\\ \\boldsymbol{B}_0=B_0\\boldsymbol{e}_z\\) をもつ理想MHDプラズマの微小揺らぎを考える。`,
+ subs:[
+  `連続の式・運動量保存・断熱状態方程式・誘導方程式を揺らぎについて線形化せよ。`,
+  `\\(\\boldsymbol{B}_0\\to0\\) の極限で圧力揺らぎが波動方程式 \\(\\partial_t^2\\tilde p=\\frac{\\gamma p_0}{\\rho_0}\\nabla^2\\tilde p\\) を満たすことを示し、音速を求めよ。`,
+  `圧力を無視できる場合（\\(T\\to0\\)）、磁場揺らぎが \\(\\partial_t^2\\tilde{\\boldsymbol{B}}=\\frac{B_0^2}{\\mu_0\\rho_0}\\partial_z^2\\tilde{\\boldsymbol{B}}\\) を満たすことを示し、Alfvén速度と復元力の正体を述べよ。`],
+ sol:[
+  `<b>(1)</b> \\[\\partial_t\\tilde\\rho+\\rho_0\\nabla\\cdot\\tilde{\\boldsymbol{U}}=0,\\qquad \\rho_0\\partial_t\\tilde{\\boldsymbol{U}}=-\\nabla\\tilde p+\\frac{1}{\\mu_0}(\\nabla\\times\\tilde{\\boldsymbol{B}})\\times\\boldsymbol{B}_0,\\] \\[\\partial_t\\tilde p=-\\gamma p_0\\nabla\\cdot\\tilde{\\boldsymbol{U}},\\qquad \\partial_t\\tilde{\\boldsymbol{B}}=\\nabla\\times(\\tilde{\\boldsymbol{U}}\\times\\boldsymbol{B}_0).\\]`,
+  `<b>(2)</b> \\(\\boldsymbol{B}_0\\to0\\)：運動量式 \\(\\rho_0\\partial_t\\tilde{\\boldsymbol{U}}=-\\nabla\\tilde p\\) の発散をとり、状態方程式をもう一度時間微分して代入：\\[\\partial_t^2\\tilde p=\\frac{\\gamma p_0}{\\rho_0}\\nabla^2\\tilde p\\ \\Rightarrow\\ C_s=\\sqrt{\\frac{\\gamma p_0}{\\rho_0}}.\\] 復元力は熱圧力。`,
+  `<b>(3)</b> \\(z\\) 伝搬の横揺らぎで、誘導式 \\(\\partial_t\\tilde{\\boldsymbol{B}}=B_0\\partial_z\\tilde{\\boldsymbol{U}}\\)、運動量式（張力項のみ）\\(\\rho_0\\partial_t\\tilde{\\boldsymbol{U}}=\\frac{B_0}{\\mu_0}\\partial_z\\tilde{\\boldsymbol{B}}\\)。組み合わせて \\[\\partial_t^2\\tilde{\\boldsymbol{B}}=\\frac{B_0^2}{\\mu_0\\rho_0}\\partial_z^2\\tilde{\\boldsymbol{B}}\\ \\Rightarrow\\ C_A=\\frac{B_0}{\\sqrt{\\mu_0\\rho_0}}.\\] 復元力は<b>磁気張力</b> \\(\\frac{1}{\\mu_0}(\\boldsymbol{B}\\cdot\\nabla)\\boldsymbol{B}\\)：張力 \\(B_0^2/\\mu_0\\)・線密度 \\(\\rho_0\\) の弦の横波と同型（凍結した磁力線＝質量つきゴムひも）。`]},
+
+{n:14, field:'mhd', title:'MHD平衡とGrad–Shafranov方程式',
+ setup:`軸対称トカマク配位のMHD平衡を考える。静的平衡の条件は \\(\\nabla p=\\boldsymbol{j}\\times\\boldsymbol{B}\\) である。`,
+ subs:[
+  `\\(\\boldsymbol{B}\\cdot\\nabla p=0\\) および \\(\\boldsymbol{j}\\cdot\\nabla p=0\\) を示し、磁力線・電流が磁束面上にあることを説明せよ。`,
+  `磁場に垂直な電流が \\(\\boldsymbol{j}_\\perp=\\dfrac{\\boldsymbol{B}\\times\\nabla p}{B^2}\\) となることを導け。`,
+  `磁束関数 \\(\\Psi=rA_\\phi\\)（\\(B_r=-\\frac1r\\partial_z\\Psi,\\ B_z=\\frac1r\\partial_r\\Psi\\)、\\(rB_\\phi=f(\\Psi)\\)）を用いて、Grad–Shafranov方程式の形と導出方針を述べよ。`],
+ sol:[
+  `<b>(1)</b> \\(\\nabla p=\\boldsymbol{j}\\times\\boldsymbol{B}\\) に \\(\\boldsymbol{B}\\cdot\\)：右辺は外積と直交するのでゼロ → \\(\\boldsymbol{B}\\cdot\\nabla p=0\\)（磁力線沿いに \\(p\\) 一定）。同様に \\(\\boldsymbol{j}\\cdot\\nabla p=0\\)。よって磁力線・電流線は等圧面上に乗る。この入れ子のトーラス面が磁束面で、\\(p=p(\\Psi)\\)。`,
+  `<b>(2)</b> 平衡式に左から \\(\\boldsymbol{B}\\times\\)：\\[\\boldsymbol{B}\\times\\nabla p=\\boldsymbol{B}\\times(\\boldsymbol{j}\\times\\boldsymbol{B})=B^2\\boldsymbol{j}-(\\boldsymbol{j}\\cdot\\boldsymbol{B})\\boldsymbol{B}=B^2\\boldsymbol{j}_\\perp\\] \\(\\Rightarrow\\ \\boldsymbol{j}_\\perp=\\dfrac{\\boldsymbol{B}\\times\\nabla p}{B^2}\\)（反磁性電流）。圧力勾配が垂直電流を決める。`,
+  `<b>(3)</b> \\(\\Psi\\) の置き方で \\(\\nabla\\cdot\\boldsymbol{B}=0\\) は自動。\\(p=p(\\Psi),\\ f=f(\\Psi)\\) を使い、平衡式の \\(r\\) 成分を \\(\\Psi\\) で書き直すと \\[\\Delta^*\\Psi=-\\mu_0r^2\\frac{dp}{d\\Psi}-f\\frac{df}{d\\Psi},\\qquad \\Delta^*\\Psi=r\\partial_r\\Big(\\frac1r\\partial_r\\Psi\\Big)+\\partial_z^2\\Psi.\\] 自由関数 \\(p(\\Psi),f(\\Psi)\\) と境界条件（コイル配置）を与えて解けば磁束面形状が決まる。トカマクの平衡設計・平衡再構成の基礎方程式。`]},
+];
+
+const done = new Set();
+let activeField = 'all';
+const filterEl = document.getElementById('filters');
+const allChip = document.createElement('button');
+allChip.className='chip'; allChip.textContent='すべて'; allChip.setAttribute('aria-pressed','true');
+allChip.onclick=()=>setFilter('all');
+filterEl.appendChild(allChip);
+Object.entries(FIELDS).forEach(([k,v])=>{
+  const b=document.createElement('button');
+  b.className='chip'; b.textContent=v.label; b.setAttribute('aria-pressed','false');
+  b.dataset.field=k; b.onclick=()=>setFilter(k);
+  filterEl.appendChild(b);
+});
+function setFilter(f){
+  activeField=f;
+  [...filterEl.children].forEach(c=>{
+    const isAll = c===allChip && f==='all';
+    const isMatch = c.dataset && c.dataset.field===f;
+    c.setAttribute('aria-pressed', (isAll||isMatch)?'true':'false');
+  });
+  render();
+}
+const listEl=document.getElementById('list');
+function render(){
+  const items = PROBLEMS.filter(p=>activeField==='all'||p.field===activeField);
+  listEl.innerHTML='';
+  if(!items.length){ listEl.innerHTML='<div class="empty">該当する問題がありません。</div>'; return; }
+  items.forEach(p=>{
+    const card=document.createElement('div');
+    card.className='card'+(done.has(p.n)?' done':'');
+    const subs=p.subs.map(s=>`<li>${s}</li>`).join('');
+    const sols=p.sol.map(s=>`<div class="sol-step">${s}</div>`).join('');
+    card.innerHTML=`
+      <div class="card-head">
+        <span class="qnum">第${p.n}問</span>
+        <span class="qtitle">${p.title}</span>
+        <span class="tag">${FIELDS[p.field].label}</span>
+      </div>
+      <div class="card-body">
+        <div class="setup">${p.setup}</div>
+        <ol class="subq">${subs}</ol>
+        <div class="actions">
+          <button class="btn btn-sol" aria-expanded="false">解答を表示</button>
+          <label class="check"><input type="checkbox" ${done.has(p.n)?'checked':''}> 習得した</label>
+        </div>
+        <div class="solution"><div class="sol-label">Solution</div>${sols}</div>
+      </div>`;
+    const solBtn=card.querySelector('.btn-sol');
+    const solBox=card.querySelector('.solution');
+    solBtn.onclick=()=>{
+      const open=solBox.classList.toggle('open');
+      solBtn.setAttribute('aria-expanded',open?'true':'false');
+      solBtn.textContent=open?'解答を隠す':'解答を表示';
+      if(open && window.MathJax?.typesetPromise) MathJax.typesetPromise([solBox]);
+    };
+    const cb=card.querySelector('.check input');
+    cb.onchange=()=>{ cb.checked?done.add(p.n):done.delete(p.n); card.classList.toggle('done',cb.checked); updateProgress(); };
+    listEl.appendChild(card);
+  });
+  if(window.__mjReady && window.MathJax?.typesetPromise) MathJax.typesetPromise([listEl]);
+}
+const ringFill=document.getElementById('ringFill');
+const C=2*Math.PI*22;
+ringFill.style.strokeDasharray=C;
+function updateProgress(){
+  const n=done.size, total=PROBLEMS.length;
+  document.getElementById('doneCount').textContent=n;
+  document.getElementById('totalCount').textContent=total;
+  document.getElementById('ringVal').textContent=Math.round(100*n/total)+'%';
+  ringFill.style.strokeDashoffset=C*(1-n/total);
+  document.getElementById('byField').textContent=Object.entries(FIELDS).map(([k,v])=>{
+    const fp=PROBLEMS.filter(p=>p.field===k);
+    return `${v.label} ${fp.filter(p=>done.has(p.n)).length}/${fp.length}`;
+  }).join(' ・ ');
+}
+document.getElementById('resetBtn').onclick=()=>{ done.clear(); updateProgress(); render(); };
+render();
+updateProgress();
+</script>
+</body>
+</html>
