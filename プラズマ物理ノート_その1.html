@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プラズマ物理 講義ノート 完全版</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']],
+    macros: { bm: ['\\boldsymbol{#1}', 1] }
+  },
+  options: { enableMenu: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+Antique:wght@500;700&family=JetBrains+Mono:wght@500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --paper:#f7f6f1; --card:#ffffff; --ink:#26302c; --ink-dim:#5d6a64;
+    --line:#e2e0d6; --acc:#1D9E75; --acc-dark:#0F6E56; --acc-bg:#e7f5ef;
+    --warn:#b3730f; --warn-bg:#fbf1dd; --key-bg:#f0faf6; --deriv-bg:#fafaf6;
+    --radius:12px;
+  }
+  body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:var(--ink);line-height:2.0;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:2.2rem 1.2rem 6rem}
+  header{margin-bottom:1.6rem}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.22em;color:var(--acc-dark);text-transform:uppercase}
+  h1{font-family:'Zen Kaku Gothic Antique',sans-serif;font-weight:700;font-size:30px;margin:.3rem 0 .2rem;line-height:1.3}
+  .sub{color:var(--ink-dim);font-size:13.5px}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.4rem;margin:1.4rem 0 2rem;font-size:13.5px;column-count:2;column-gap:2rem}
+  .toc a{display:block;color:var(--ink);text-decoration:none;padding:2.5px 0;border-bottom:1px dashed transparent}
+  .toc a:hover{color:var(--acc-dark)}
+  .toc .part{font-weight:700;color:var(--acc-dark);margin-top:6px;break-inside:avoid}
+  @media(max-width:640px){.toc{column-count:1}}
+
+  .chapter{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:1.6rem;overflow:hidden}
+  .chapter-header{font-family:'Zen Kaku Gothic Antique',sans-serif;font-weight:700;font-size:19px;padding:1rem 1.4rem;background:var(--acc-bg);color:var(--acc-dark);border-bottom:1px solid var(--line)}
+  .chapter-body{padding:.4rem 1.4rem 1.2rem}
+  .sec{margin:1.2rem 0}
+  .sec-label{font-weight:700;font-size:15.5px;color:var(--ink);border-left:4px solid var(--acc);padding-left:.7rem;margin-bottom:.5rem}
+  .goal{background:var(--acc-bg);border-radius:8px;padding:.6rem .9rem;font-size:13.5px;margin:.5rem 0;color:var(--acc-dark)}
+  .goal::before{content:"ゴール　";font-weight:700}
+  .why{background:var(--warn-bg);border-radius:8px;padding:.6rem .9rem;font-size:13.5px;margin:.7rem 0;color:#6b4a10}
+  .why::before{content:"物理の心　";font-weight:700}
+  .note{font-size:13px;color:var(--ink-dim);background:#f4f3ec;border-radius:8px;padding:.5rem .9rem;margin:.6rem 0}
+  .fbox{background:#fbfbf8;border:1px solid var(--line);border-radius:8px;padding:.35rem .8rem;margin:.55rem 0;overflow-x:auto}
+  .fbox-key{background:var(--key-bg);border:1.5px solid var(--acc);border-radius:8px;padding:.4rem .8rem;margin:.7rem 0;overflow-x:auto}
+  .deriv{background:var(--deriv-bg);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem .6rem;margin:.7rem 0}
+  .deriv-title{font-weight:700;font-size:13px;color:var(--acc-dark);letter-spacing:.08em;margin-bottom:.4rem}
+  .step{position:relative;padding:.25rem 0 .25rem 2.1rem;font-size:14px}
+  .step .n{position:absolute;left:0;top:.32rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--acc);color:#fff;font-family:'JetBrains Mono',monospace;font-size:11.5px;display:flex;align-items:center;justify-content:center}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.6rem 0}
+  @media(max-width:640px){.two-col{grid-template-columns:1fr}}
+  .sub-card{background:#fafaf5;border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;font-size:13.5px}
+  .sub-card .label{font-weight:700;font-size:13px;color:var(--acc-dark);margin-bottom:.2rem}
+  mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  .backtop{display:inline-block;margin-top:.4rem;font-size:12px;color:var(--ink-dim);text-decoration:none}
+  footer{text-align:center;color:var(--ink-dim);font-size:12px;margin-top:2rem;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<header>
+  <div class="eyebrow">PLASMA PHYSICS // LECTURE NOTES</div>
+  <h1>プラズマ物理 講義ノート 完全版</h1>
+  <div class="sub">単粒子運動 → 運動論 → 波動・不安定性 → MHD・閉じ込め ── 導出を省略しない版</div>
+</header>
+
+<nav class="toc">
+  <div class="part">I. 単粒子の世界</div>
+  <a href="#c1">1. プラズマを記述するモデル</a>
+  <a href="#c2">2. サイクロトロン運動</a>
+  <a href="#c3">3. 数値評価：核融合プラズマ</a>
+  <a href="#c4">4. 力 F によるドリフト</a>
+  <a href="#c5">5. 分極ドリフト・曲率ドリフト</a>
+  <div class="part">II. 集団の世界</div>
+  <a href="#c6">6. 分布関数とMaxwell分布</a>
+  <a href="#c7">7. Debye遮蔽</a>
+  <div class="part">III. 波と不安定性</div>
+  <a href="#c8">8. プラズマ振動とラングミュア波</a>
+  <a href="#c9">9. ランダウ減衰</a>
+  <a href="#c9b">9-2. 電磁波のプラズマ中の伝搬</a>
+  <div class="part">IV. 流体としてのプラズマ</div>
+  <a href="#c10">10. 理想MHDと電磁流体波動</a>
+  <a href="#c10b">10-2. 交換型不安定性</a>
+  <a href="#c11">11. MHD平衡・Grad-Shafranov</a>
+  <a href="#c12">12. 閉じ込め配位</a>
+  <div class="part">V. ドリフト波乱流へ</div>
+  <a href="#c13">13. Hasegawa–Wakataniモデル（前編）</a>
+  <a href="#c13b">13-2. 同（後編）・分散関係</a>
+</nav>
+
+<!-- ============ CH1 ============ -->
+<div class="chapter" id="c1">
+  <div class="chapter-header">1. プラズマを記述するモデル</div>
+  <div class="chapter-body">
+    <div class="sec">
+      <div class="sec-label">プラズマとは何か</div>
+      <div class="goal">「電離した気体」を物理の対象にできる条件を明確にし、記述モデルの全体地図を持つ。</div>
+      プラズマ＝電子とイオンに電離した気体。ただの電離気体がプラズマと呼べるのは、次の条件を満たすとき：
+      <div class="two-col">
+        <div class="sub-card"><div class="label">① 準中性</div>系のサイズ \(L\gg\lambda_D\)（デバイ長）。巨視的には電気的に中性に見える。</div>
+        <div class="sub-card"><div class="label">② 集団性</div>デバイ球内の粒子数 \(n\lambda_D^3\gg1\)。1対1のクーロン衝突より集団的な電磁相互作用が支配。</div>
+      </div>
+      <div class="why">プラズマの本質は「荷電粒子が自分たちの作る電磁場を介して集団で動く」こと。中性気体は衝突でしか相互作用しないが、プラズマは遠距離の場を通じて全員が全員に影響する。この集団性が波・不安定性・遮蔽などプラズマ特有の現象を生む。</div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">記述モデルの階層</div>
+      記述の解像度に応じて4つのモデルがあり、下に行くほど粗視化される：
+      <div class="deriv">
+        <div class="deriv-title">モデルの階層（上ほど詳しい）</div>
+        <div class="step"><span class="n">1</span><strong>単粒子軌道</strong>：1個の荷電粒子の運動方程式 \(m\dot{\boldsymbol{v}}=q(\boldsymbol{E}+\boldsymbol{v}\times\boldsymbol{B})\) を解く。場は与えられたもの。→ 第2〜5章</div>
+        <div class="step"><span class="n">2</span><strong>運動論（Vlasov）</strong>：位相空間の分布関数 \(f(\boldsymbol{x},\boldsymbol{v},t)\) の発展を追う。波と粒子の相互作用（ランダウ減衰）はここでしか記述できない。→ 第6, 9章</div>
+        <div class="step"><span class="n">3</span><strong>二流体</strong>：電子流体とイオン流体の2つの流体として速度モーメントを取る。ドリフト波の導出に使う。→ 第13章</div>
+        <div class="step"><span class="n">4</span><strong>MHD（電磁流体）</strong>：1つの導電性流体とみなす最粗視化。平衡・大域的安定性・Alfvén波。→ 第10〜12章</div>
+      </div>
+      <div class="note">使い分けの目安：速い・小さい現象（サイクロトロン、ランダウ減衰）ほど詳しいモデルが必要。遅い・大きい現象（平衡、閉じ込め形状）はMHDで十分。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CH2 ============ -->
+<div class="chapter" id="c2">
+  <div class="chapter-header">2. 一様磁場中の単粒子運動（サイクロトロン運動）</div>
+  <div class="chapter-body">
+    <div class="sec">
+      <div class="sec-label">設定と運動方程式</div>
+      <div class="goal">一様磁場 \(\boldsymbol{B}=B_0\boldsymbol{e}_z\) 中の質量 \(m\)・電荷 \(q\) の粒子の軌道を完全に解き、サイクロトロン半径・周波数を導く。</div>
+      ローレンツ力だけが働く運動方程式：
+      <div class="fbox">\[ m\frac{d\boldsymbol{v}}{dt}=q\,\boldsymbol{v}\times\boldsymbol{B} \]</div>
+      <div class="deriv">
+        <div class="deriv-title">導出：軌道の完全解</div>
+        <div class="step"><span class="n">1</span>成分に分解する。\(\boldsymbol{B}=B_0\boldsymbol{e}_z\) なので \(\boldsymbol{v}\times\boldsymbol{B}=(v_yB_0,\,-v_xB_0,\,0)\)。よって
+        \[ \dot v_x=\omega_c v_y,\qquad \dot v_y=-\omega_c v_x,\qquad \dot v_z=0,\qquad \omega_c\equiv\frac{qB_0}{m} \]</div>
+        <div class="step"><span class="n">2</span>\(z\) 方向は等速：\(v_z=v_\parallel=\)一定。磁場は磁力線方向の運動には一切干渉しない。</div>
+        <div class="step"><span class="n">3</span>\(x,y\) を結合して解く。1式を微分して2式を代入：
+        \[ \ddot v_x=\omega_c\dot v_y=-\omega_c^2 v_x \]
+        単振動の方程式。つまり垂直速度は角周波数 \(\omega_c\) で回転する。</div>
+        <div class="step"><span class="n">4</span>初期条件 \(\boldsymbol{v}(0)=(0,\,v_\perp,\,v_\parallel)\) を課すと
+        \[ v_x=v_\perp\sin\omega_c t,\qquad v_y=v_\perp\cos\omega_c t,\qquad v_z=v_\parallel \]
+        （検算：\(v_x^2+v_y^2=v_\perp^2\) で垂直スピードは不変。磁場は仕事をしない。）</div>
+        <div class="step"><span class="n">5</span>時間で積分して位置：
+        \[ x(t)=\frac{v_\perp}{\omega_c}(1-\cos\omega_c t),\qquad y(t)=\frac{v_\perp}{\omega_c}\sin\omega_c t,\qquad z=v_\parallel t \]
+        \(xy\) 面内では半径 \(v_\perp/\omega_c\) の円、\(z\) 方向には等速 → らせん軌道。</div>
+      </div>
+      <div class="fbox-key">\[ \omega_c=\frac{qB_0}{m}\ \text{（サイクロトロン周波数）},\qquad \rho=\frac{v_\perp}{\omega_c}=\frac{mv_\perp}{qB_0}\ \text{（サイクロトロン半径）} \]</div>
+      <div class="why">磁場は速度と常に垂直な力を出すので、スピードを変えず向きだけ変える＝円運動。\(B\) が強いほど・粒子が軽いほど、速く小さく回る。イオン（重い）はゆっくり大きく、電子（軽い）は速く小さく回り、回転の向きは電荷の符号で逆。</div>
+      <div class="note">回転の向き：\(q>0\)（イオン）は \(\boldsymbol{B}\) に対して左回り（上の解の向き）、\(q<0\)（電子）は右回り。どちらも「自分の作る円電流が外部磁場を打ち消す」反磁性の向きに回る。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CH3 ============ -->
+<div class="chapter" id="c3">
+  <div class="chapter-header">3. 数値評価：核融合プラズマ</div>
+  <div class="chapter-body">
+    <div class="sec">
+      <div class="sec-label">代表値を体に入れる</div>
+      <div class="goal">典型的な核融合プラズマ（\(T\sim10\,\text{keV}\)、\(n\sim10^{20}\,\text{m}^{-3}\)、\(B\sim5\,\text{T}\)）でスケール感を持つ。</div>
+      <div class="deriv">
+        <div class="deriv-title">評価の手順</div>
+        <div class="step"><span class="n">1</span>熱速度：\(\frac12 mv_t^2\sim T\) より \(v_t=\sqrt{2T/m}\)。電子（\(T=10\) keV）で \(v_{te}\sim6\times10^7\) m/s（光速の2割）。イオン（重水素）で \(v_{ti}\sim10^6\) m/s。</div>
+        <div class="step"><span class="n">2</span>サイクロトロン周波数：\(\omega_{ce}=eB/m_e\sim9\times10^{11}\) rad/s、\(\omega_{ci}=eB/m_i\sim2.4\times10^{8}\) rad/s。電子はイオンの約3700倍（質量比 \(m_i/m_e\)）速く回る。</div>
+        <div class="step"><span class="n">3</span>サイクロトロン半径：\(\rho=v_t/\omega_c\)。電子で \(\rho_e\sim0.07\) mm、イオンで \(\rho_i\sim4\) mm。装置サイズ（数m）よりはるかに小さい → 粒子は磁力線に強く巻き付いている。</div>
+        <div class="step"><span class="n">4</span>デバイ長（第7章）：\(\lambda_D=\sqrt{\epsilon_0T/ne^2}\sim7\times10^{-5}\) m。装置よりずっと小さい → 準中性OK。デバイ球内粒子数 \(n\lambda_D^3\sim10^{7}\gg1\) → 集団性OK。</div>
+      </div>
+      <div class="why">数字が言っていること：垂直方向には粒子はミリメートル以下に束縛されるが、磁力線方向にはスルスル逃げる。だから「磁力線の端」を無くす＝ドーナツ状に閉じる発想（第12章）が出てくる。</div>
+    </div>
+  </div>
+</div>
+<!-- ============ CH4 ============ -->
+<div class="chapter" id="c4">
+  <div class="chapter-header">4. 力 F が加わったときのドリフト</div>
+  <div class="chapter-body">
+    <div class="sec">
+      <div class="sec-label">一般ドリフト公式の導出</div>
+      <div class="goal">磁場に垂直な一定の力 \(\boldsymbol{F}\) が加わると、旋回中心が一定速度で横滑りする（ドリフト）。その速度を導く。</div>
+      <div class="deriv">
+        <div class="deriv-title">導出：速度の分解と旋回平均</div>
+        <div class="step"><span class="n">1</span>運動方程式 \(m\dot{\boldsymbol{v}}=q\boldsymbol{v}\times\boldsymbol{B}+\boldsymbol{F}\)。速度を「速い旋回」と「遅い一定ドリフト」に分ける：\(\boldsymbol{v}=\boldsymbol{v}_g+\boldsymbol{v}_d\)（\(\boldsymbol{v}_d\)＝定数と仮定）。</div>
+        <div class="step"><span class="n">2</span>代入すると
+        \[ m\dot{\boldsymbol{v}}_g=q\boldsymbol{v}_g\times\boldsymbol{B}+\underbrace{q\boldsymbol{v}_d\times\boldsymbol{B}+\boldsymbol{F}}_{\text{これがゼロなら旋回だけ残る}} \]</div>
+        <div class="step"><span class="n">3</span>下線部＝0 を要求：\(q\boldsymbol{v}_d\times\boldsymbol{B}=-\boldsymbol{F}\)。両辺に \(\times\boldsymbol{B}\) を作用させ、ベクトル三重積 \((\boldsymbol{v}_d\times\boldsymbol{B})\times\boldsymbol{B}=(\boldsymbol{v}_d\cdot\boldsymbol{B})\boldsymbol{B}-B^2\boldsymbol{v}_d\) を使う。垂直ドリフト（\(\boldsymbol{v}_d\cdot\boldsymbol{B}=0\)）なら第1項は消え：
+        \[ -qB^2\boldsymbol{v}_d=-\boldsymbol{F}\times\boldsymbol{B} \]</div>
+        <div class="step"><span class="n">4</span>整理して一般ドリフト公式：</div>
+      </div>
+      <div class="fbox-key">\[ \boldsymbol{v}_d=\frac{\boldsymbol{F}\times\boldsymbol{B}}{qB^2} \]</div>
+      <div class="why">直感：力 \(\boldsymbol{F}\) の向きに加速される半周は旋回半径が大きく、減速される半周は小さい。半径の大小が交互に来るので円がつながらず、\(\boldsymbol{F}\) とも \(\boldsymbol{B}\) とも垂直な方向へ一周ごとに横滑りする。</div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">代表例</div>
+      <div class="two-col">
+        <div class="sub-card"><div class="label">E×Bドリフト</div>\(\boldsymbol{F}=q\boldsymbol{E}\) を代入すると \(q\) が消えて \(\boldsymbol{v}_E=\dfrac{\boldsymbol{E}\times\boldsymbol{B}}{B^2}\)。<strong>電荷にも質量にも依らず</strong>、イオンも電子も同じ速度で流れる（電流を作らない）。</div>
+        <div class="sub-card"><div class="label">重力ドリフト</div>\(\boldsymbol{F}=m\boldsymbol{g}\) で \(\boldsymbol{v}_g=\dfrac{m\,\boldsymbol{g}\times\boldsymbol{B}}{qB^2}\)。質量と電荷に依るので、<strong>イオンと電子が逆向き</strong>に流れ、電流・電荷分離を作る（不安定性の種）。</div>
+      </div>
+      <div class="note">「\(q\) が消えるかどうか」がドリフトの性格を決める。消える → 全体が流れるだけ。残る → 電荷分離 → 二次的な電場 → さらに \(E\times B\) …という連鎖が第10-2章の不安定性につながる。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CH5 ============ -->
+<div class="chapter" id="c5">
+  <div class="chapter-header">5. 時間変化する力・曲がった磁場のドリフト</div>
+  <div class="chapter-body">
+    <div class="sec">
+      <div class="sec-label">分極ドリフト（時間変化する電場）</div>
+      <div class="goal">電場がゆっくり時間変化するとき（\(|\dot E/E|\ll\omega_c\)）、\(E\times B\) に加えて現れる補正ドリフトを導く。</div>
+      <div class="deriv">
+        <div class="deriv-title">導出：加速度系での見かけの力</div>
+        <div class="step"><span class="n">1</span>\(E\times B\) ドリフト速度 \(\boldsymbol{v}_E=\boldsymbol{E}\times\boldsymbol{B}/B^2\) が時間変化すると、\(\boldsymbol{v}_E\) と一緒に動く系は加速度系になり、見かけの慣性力 \(\boldsymbol{F}=-m\dot{\boldsymbol{v}}_E\) が働く。</div>
+        <div class="step"><span class="n">2</span>これを一般ドリフト公式に代入：
+        \[ \boldsymbol{v}_p=\frac{(-m\dot{\boldsymbol{v}}_E)\times\boldsymbol{B}}{qB^2}=-\frac{m}{qB^2}\frac{d}{dt}\Big(\frac{\boldsymbol{E}\times\boldsymbol{B}}{B^2}\Big)\times\boldsymbol{B} \]</div>
+        <div class="step"><span class="n">3</span>\(\boldsymbol{B}\) 一定・\(\boldsymbol{E}\perp\boldsymbol{B}\) で三重積を整理すると（\((\boldsymbol{E}\times\boldsymbol{B})\times\boldsymbol{B}=-B^2\boldsymbol{E}_\perp\)）：</div>
+      </div>
+      <div class="fbox-key">\[ \boldsymbol{v}_p=\frac{m}{qB^2}\frac{d\boldsymbol{E}_\perp}{dt}\qquad\text{（分極ドリフト）} \]</div>
+      <div class="why">\(m/q\) に比例 → イオンが主役（電子の約3700倍）。電荷の符号で向きが逆 → <strong>分極電流</strong>を運ぶ。静電ポテンシャルで書くと \(\boldsymbol{v}_p=-\dfrac{m}{qB^2}\nabla_\perp\dot\phi\)。これが第13章のドリフト波方程式で渦度の時間発展を担う。</div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">曲率ドリフト（曲がった磁場）</div>
+      <div class="goal">磁力線が曲がっているとき、磁力線に沿って走る粒子に働く遠心力からドリフトを導く。</div>
+      <div class="deriv">
+        <div class="deriv-title">導出：遠心力の評価</div>
+        <div class="step"><span class="n">1</span>磁場の単位ベクトルを \(\boldsymbol{b}=\boldsymbol{B}/B\)。粒子は磁力線に沿って \(v_\parallel\) で走るので、粒子から見た \(\boldsymbol{b}\) の変化率は
+        \[ \frac{d\boldsymbol{b}}{dt}=\frac{\boldsymbol{b}(\boldsymbol{x}+v_\parallel\boldsymbol{b}\,\Delta t)-\boldsymbol{b}(\boldsymbol{x})}{\Delta t}=v_\parallel(\boldsymbol{b}\cdot\nabla)\boldsymbol{b} \]
+        \((\boldsymbol{b}\cdot\nabla)\boldsymbol{b}\) は<strong>曲率ベクトル</strong>（大きさ \(1/R_c\)、曲率中心向き）。</div>
+        <div class="step"><span class="n">2</span>曲率中心に向かう向心加速度を打ち消す見かけの遠心力：
+        \[ \boldsymbol{F}_c=-m\frac{d(v_\parallel\boldsymbol{b})}{dt}\Big|_{\text{向心}}=-mv_\parallel^2(\boldsymbol{b}\cdot\nabla)\boldsymbol{b} \]
+        （外向き、大きさ \(mv_\parallel^2/R_c\)。円運動の遠心力そのもの。）</div>
+        <div class="step"><span class="n">3</span>一般ドリフト公式に代入：</div>
+      </div>
+      <div class="fbox-key">\[ \boldsymbol{v}_R=\frac{\boldsymbol{F}_c\times\boldsymbol{B}}{qB^2}=-\frac{mv_\parallel^2}{qB^2}\,(\boldsymbol{b}\cdot\nabla)\boldsymbol{b}\times\boldsymbol{B} \]</div>
+      <div class="why">\(1/q\) を含むのでイオンと電子が<strong>逆向き</strong>にドリフト → トーラス上下に電荷分離 → 縦電場 → その \(E\times B\) でプラズマ全体が外側へ吹き飛ぶ。単純なドーナツ磁場では閉じ込められない理由がこれ（解決は第12章の「磁力線をひねる」）。</div>
+      <div class="note">磁場強度の勾配による \(\nabla B\) ドリフトも同じ \(1/q\) 型で、真空磁場では曲率ドリフトと同方向に加算される。合わせて「トロイダルドリフト」と呼ぶことが多い。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CH6 ============ -->
+<div class="chapter" id="c6">
+  <div class="chapter-header">6. 運動論：分布関数とMaxwell分布の導出</div>
+  <div class="chapter-body">
+    <div class="sec">
+      <div class="sec-label">分布関数という言語</div>
+      <div class="goal">「どの場所に・どの速度の粒子が・何個いるか」を表す分布関数 \(f(\boldsymbol{x},\boldsymbol{v},t)\) を導入し、熱平衡の分布（Maxwell分布）を第一原理（エントロピー最大化）から導く。</div>
+      \(f\,d^3x\,d^3v\)＝位相空間の微小体積内の粒子数。モーメントを取ると流体量になる：
+      <div class="fbox">\[ n=\int f\,d^3v,\qquad n\boldsymbol{u}=\int \boldsymbol{v}f\,d^3v,\qquad \text{圧力・温度は2次モーメント} \]</div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">エントロピー最大化によるMaxwell分布の導出</div>
+      <div class="deriv">
+        <div class="deriv-title">導出（3ステップ）</div>
+        <div class="step"><span class="n">1</span><strong>エントロピーを数える。</strong>速度空間をセル \(j\) に分割し、各セルの粒子数を \(f(j)\) とする。粒子の割り振り方の場合の数は
+        \[ W=\frac{N!}{\prod_j f(j)!},\qquad S=\ln W=\ln N!-\sum_j\ln f(j)! \]
+        スターリングの公式 \(\ln x!\simeq x\ln x-x\) を使うと（\(N=\sum_j f(j)\) 一定に注意）
+        \[ S=-\sum_j f(j)\ln f(j)+\text{const.}\ \xrightarrow{\text{連続極限}}\ S=-\int f\ln f\,d^3v \]</div>
+        <div class="step"><span class="n">2</span><strong>拘束条件つきで最大化。</strong>粒子数 \(N=\int f\,d^3v\) と全エネルギー \(\mathcal{E}=\int(\tfrac12mv^2+q\phi)f\,d^3v\) を固定してエントロピーを最大化する。ラグランジュ未定乗数 \(\lambda_1,\lambda_2\) を導入し
+        \[ \delta\Big[S+\lambda_1 N+\lambda_2\mathcal{E}\Big]=0 \]
+        \(f\) についての変分をとると、被積分関数の \(f\) 微分＝0：
+        \[ -\ln f-1+\lambda_1+\lambda_2\Big(\tfrac12mv^2+q\phi\Big)=0 \quad\Rightarrow\quad f=C\exp\Big[\lambda_2\Big(\tfrac12mv^2+q\phi\Big)\Big] \]
+        熱力学関係 \(\partial S/\partial\mathcal{E}=1/T\) から \(\lambda_2=-1/T\)。指数の肩は \(-(\text{エネルギー})/T\)：ボルツマン因子が出た。</div>
+        <div class="step"><span class="n">3</span><strong>規格化。</strong>\(\int f\,d^3v=n\) をガウス積分 \(\int_{-\infty}^{\infty}e^{-\alpha v^2}dv=\sqrt{\pi/\alpha}\)（3方向分で3/2乗）で評価し \(C=n\,(m/2\pi T)^{3/2}\,e^{-q\phi/T}\) 相当を吸収して：</div>
+      </div>
+      <div class="fbox-key">\[ f(\boldsymbol{v})=n\left(\frac{m}{2\pi T}\right)^{3/2}\exp\!\left(-\frac{mv^2}{2T}\right) \qquad\text{（Maxwell分布）} \]</div>
+      <div class="why">Maxwell分布は「拘束（粒子数とエネルギー）の下で一番場合の数が多い＝一番ありふれた状態」。衝突が十分あれば系はここに落ち着く。ポテンシャル \(\phi\) がある場では密度が \(n\propto e^{-q\phi/T}\) と応答する（ボルツマン応答）── これが次章のデバイ遮蔽の入力になる。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CH7 ============ -->
+<div class="chapter" id="c7">
+  <div class="chapter-header">7. Debye遮蔽</div>
+  <div class="chapter-body">
+    <div class="sec">
+      <div class="sec-label">遮蔽方程式の導出</div>
+      <div class="goal">プラズマ中に置いた点電荷 \(q\) のポテンシャルが、裸のクーロン電位からどう変形されるかを導く。</div>
+      設定：熱平衡プラズマ。イオンは重く動かないので \(n_i=n_0\)（一様）。電子はボルツマン応答 \(n_e=n_0\exp(e\phi/T)\)。
+      <div class="deriv">
+        <div class="deriv-title">導出：ポアソン方程式＋線形化</div>
+        <div class="step"><span class="n">1</span>ポアソン方程式に電荷密度（プラズマ分＋点電荷）を入れる：
+        \[ -\epsilon_0\nabla^2\phi=e(n_i-n_e)+q\,\delta(\boldsymbol{r}) \]</div>
+        <div class="step"><span class="n">2</span>弱い場 \(e\phi\ll T\) で電子応答を線形化：\(n_e\simeq n_0\big(1+\frac{e\phi}{T}\big)\)。すると
+        \[ n_i-n_e\simeq-\frac{n_0e}{T}\phi \]</div>
+        <div class="step"><span class="n">3</span>代入して整理：
+        \[ \Big(\nabla^2-\frac{1}{\lambda_D^2}\Big)\phi=-\frac{q}{\epsilon_0}\delta(\boldsymbol{r}),\qquad \lambda_D\equiv\sqrt{\frac{\epsilon_0 T}{n_0 e^2}} \]
+        （イオンも応答するなら \(1/\lambda_D^2=\frac{n_0e^2}{\epsilon_0}(1/T_e+1/T_i)\)。）</div>
+        <div class="step"><span class="n">4</span><strong>球対称解。</strong>\(\phi=g(r)/r\) と置くと \(\nabla^2\phi=g''/r\) となり、\(r>0\) で
+        \[ g''=\frac{g}{\lambda_D^2}\quad\Rightarrow\quad g=g_0\,e^{-r/\lambda_D}\ \text{（有界解）} \]</div>
+        <div class="step"><span class="n">5</span>\(r\to0\) で裸のクーロン電位 \(q/4\pi\epsilon_0 r\) に一致することから \(g_0=q/4\pi\epsilon_0\)：</div>
+      </div>
+      <div class="fbox-key">\[ \phi(r)=\frac{q}{4\pi\epsilon_0 r}\,e^{-r/\lambda_D} \qquad\text{（湯川型・遮蔽ポテンシャル）} \]</div>
+      <div class="why">点電荷の周りに反対符号の粒子が群がり（同符号は避け）、電荷の「雲」が元の電荷を打ち消す。\(\lambda_D\) より遠くでは電位が指数的に見えなくなる＝<strong>遮蔽</strong>。これは1粒子ではなくデバイ球内の \(n\lambda_D^3\gg1\) 個の粒子による集団現象。プラズマが「巨視的には中性」でいられる仕組みそのもの。</div>
+    </div>
+  </div>
+</div>
+<!-- ============ CH8 ============ -->
+<div class="chapter" id="c8">
+  <div class="chapter-header">8. プラズマ振動とラングミュア波（分散関係）</div>
+  <div class="chapter-body">
+    <div class="sec">
+      <div class="sec-label">分散関係という考え方</div>
+      <div class="goal">揺らぎを平面波 \(e^{-i\omega t+ikx}\) に分解し、\(\omega\) と \(k\) の関係（分散関係）を求める。これがプラズマ中の「波のカタログ」になる。</div>
+      定石は常に同じ3手：
+      <div class="deriv">
+        <div class="deriv-title">波の解析・3点セット</div>
+        <div class="step"><span class="n">1</span><strong>線形化</strong>：\(X=X_0+\tilde X\) と分け、揺らぎの1次だけ残す（2次以上は微小×微小で捨てる）。</div>
+        <div class="step"><span class="n">2</span><strong>フーリエ化</strong>：\(\tilde X\propto e^{-i\omega t+ikx}\) と置くと \(\partial_t\to-i\omega\)、\(\nabla\to ik\)。微分方程式が代数方程式になる。</div>
+        <div class="step"><span class="n">3</span><strong>存在条件</strong>：連立の非自明解の条件（行列式＝0）が分散関係 \(\omega=\omega(k)\)。</div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">プラズマ振動（Langmuir振動）の導出</div>
+      設定：一様・無磁場。イオンは背景（動かない）、電子流体だけが動く。冷たい電子（圧力なし）から始める。
+      <div class="deriv">
+        <div class="deriv-title">導出：流体方程式から</div>
+        <div class="step"><span class="n">1</span>電子の連続の式・運動方程式・ポアソン方程式：
+        \[ \partial_t n_e+\partial_x(n_e u)=0,\qquad m\,\partial_t u=-eE,\qquad \epsilon_0\partial_x E=e(n_0-n_e) \]</div>
+        <div class="step"><span class="n">2</span>線形化（\(n_e=n_0+\tilde n,\ u=\tilde u,\ E=\tilde E\)）：
+        \[ \partial_t\tilde n+n_0\partial_x\tilde u=0,\qquad m\partial_t\tilde u=-e\tilde E,\qquad \epsilon_0\partial_x\tilde E=-e\tilde n \]</div>
+        <div class="step"><span class="n">3</span>フーリエ化して消去：\(-i\omega\tilde n+ikn_0\tilde u=0\)、\(-i\omega m\tilde u=-e\tilde E\)、\(ik\epsilon_0\tilde E=-e\tilde n\)。3式から \(\tilde n\) を残すと
+        \[ \omega^2=\frac{n_0e^2}{\epsilon_0 m}\equiv\omega_p^2 \]</div>
+      </div>
+      <div class="fbox-key">\[ \omega=\omega_p=\sqrt{\frac{n_0e^2}{\epsilon_0 m}} \qquad\text{（プラズマ振動：\(k\) に依らない）} \]</div>
+      <div class="why">電子が変位すると、取り残されたイオンとの間に復元電場が生じて引き戻され、行き過ぎてまた戻る──バネ振動。\(k\) に依らない（群速度0）ので情報は運ばない「その場振動」。</div>
+      <div class="note">電子の圧力（温度）を入れると復元力が増えて \(\omega^2=\omega_p^2+3k^2v_{te}^2\)（Bohm–Gross分散）となり、伝搬する<strong>ラングミュア波</strong>になる。この波の運命（減衰）を運動論で見るのが次章。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CH9 ============ -->
+<div class="chapter" id="c9">
+  <div class="chapter-header">9. 波と粒子の相互作用（ランダウ減衰）</div>
+  <div class="chapter-body">
+    <div class="sec">
+      <div class="sec-label">運動論で見るラングミュア波</div>
+      <div class="goal">流体では見えない「波と共鳴する粒子」の効果を、Vlasov方程式から導く。結論：衝突ゼロでも波は減衰する（ランダウ減衰）。</div>
+      設定（1次元・静電的）：イオンは背景 \(f_i=f_0\)。電子の位相空間分布 \(f_e(x,v,t)\) はVlasov方程式に従う：
+      <div class="fbox">\[ \partial_t f_e+v\,\partial_x f_e+\frac{e}{m}\,\partial_x\phi\,\frac{\partial f_e}{\partial v}=0 \]</div>
+      <div class="deriv">
+        <div class="deriv-title">導出：線形化 → 分散関係</div>
+        <div class="step"><span class="n">1</span>\(f_e=f_0(v)+\tilde f\)（\(f_0\)：空間一様なMaxwell分布、\(\partial_x f_0=0\)）とし、1次だけ残す：
+        \[ \partial_t\tilde f+v\,\partial_x\tilde f+\frac{e}{m}\,\partial_x\phi\,\frac{\partial f_0}{\partial v}=0 \]
+        （\(\partial_x\phi\cdot\partial_v\tilde f\) は2次なので捨てた。）</div>
+        <div class="step"><span class="n">2</span>フーリエ化 \(\tilde f,\phi\propto e^{-i\omega t+ikx}\)：
+        \[ (-i\omega+ikv)\tilde f_k+\frac{e}{m}(ik\phi_k)\frac{\partial f_0}{\partial v}=0 \quad\Rightarrow\quad \tilde f_k=-\frac{e}{m}\,\frac{\partial_v f_0}{v-\omega/k}\,\phi_k \]</div>
+        <div class="step"><span class="n">3</span>ポアソン方程式 \(-\epsilon_0k^2\phi_k=-e\int\tilde f_k\,dv\) に代入し、\(\phi_k\neq0\) の条件として：</div>
+      </div>
+      <div class="fbox-key">\[ 1-\frac{e^2}{\epsilon_0 mk^2}\int_{-\infty}^{\infty}\frac{\partial_v f_0}{v-\omega/k}\,dv=0 \qquad\text{（運動論的分散関係）} \]</div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">特異点とランダウ減衰</div>
+      <div class="deriv">
+        <div class="deriv-title">極の処理と減衰率の符号</div>
+        <div class="step"><span class="n">1</span>被積分関数は \(v=\omega/k\)（波の位相速度）で発散する<strong>特異点</strong>を持つ。ここは「波と同じ速さで走る粒子」＝波に乗り続けてエネルギーをやり取りできる共鳴粒子。</div>
+        <div class="step"><span class="n">2</span>初期値問題として正しく扱う（ランダウの処方：極を複素平面で下から回る）と、積分は主値＋極の寄与に分かれる：
+        \[ \int\frac{\partial_vf_0}{v-\omega/k}dv=\mathrm{P}\!\int\frac{\partial_vf_0}{v-\omega/k}dv+i\pi\,\partial_vf_0\Big|_{v=\omega/k} \]
+        この \(i\pi\) 項が \(\omega\) に虚部 \(\gamma\) を与える。</div>
+        <div class="step"><span class="n">3</span>符号を読む：Maxwell分布は位相速度付近で \(\partial_v f_0<0\)（速い粒子ほど少ない）。このとき \(\gamma<0\) となり、波は<strong>減衰</strong>する。\(\gamma\propto\partial_vf_0|_{\omega/k}\) が鍵。</div>
+      </div>
+      <div class="why">物理機構：波よりわずかに遅い粒子は波の電場に押されて加速され（波からエネルギーをもらう）、わずかに速い粒子は減速され（波にエネルギーを渡す）。Maxwell分布では「遅い側」の粒子の方が多いので、差し引きで粒子が得をして波が損をする → 衝突ゼロの減衰。サーフィンで波がサーファーにエネルギーを渡すのと同じ。逆に速い粒子が多い分布（ビーム）なら \(\partial_vf_0>0\) で波が成長する（逆ランダウ＝不安定性）。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CH9b ============ -->
+<div class="chapter" id="c9b">
+  <div class="chapter-header">9-2. 電磁波のプラズマ中の伝搬</div>
+  <div class="chapter-body">
+    <div class="sec">
+      <div class="sec-label">分散関係の導出</div>
+      <div class="goal">無磁場プラズマ中の横波電磁波の分散関係を導き、伝搬条件（遮断）を理解する。</div>
+      <div class="deriv">
+        <div class="deriv-title">導出：Maxwell＋電子応答</div>
+        <div class="step"><span class="n">1</span>電子の運動方程式（線形）：\(m\partial_t\tilde{\boldsymbol{u}}=-e\tilde{\boldsymbol{E}}\)。電流 \(\tilde{\boldsymbol{j}}=-n_0e\tilde{\boldsymbol{u}}\)。フーリエ化して
+        \[ \tilde{\boldsymbol{j}}=\frac{n_0e^2}{-i\omega m}\tilde{\boldsymbol{E}} \]</div>
+        <div class="step"><span class="n">2</span>Maxwell方程式から波動方程式を作る。\(\nabla\times(\nabla\times\boldsymbol{E})=-\partial_t\nabla\times\boldsymbol{B}\) に \(\nabla\times\boldsymbol{B}=\mu_0\boldsymbol{j}+\mu_0\epsilon_0\partial_t\boldsymbol{E}\) を代入。横波（\(\nabla\cdot\boldsymbol{E}=0\)）では \(\nabla\times(\nabla\times\boldsymbol{E})=-\nabla^2\boldsymbol{E}\)：
+        \[ -\nabla^2\boldsymbol{E}=-\mu_0\partial_t\boldsymbol{j}-\frac{1}{c^2}\partial_t^2\boldsymbol{E} \]</div>
+        <div class="step"><span class="n">3</span>フーリエ化して \(\tilde{\boldsymbol{j}}\) を消去：
+        \[ k^2=\frac{\omega^2}{c^2}-\frac{\omega_p^2}{c^2} \]</div>
+      </div>
+      <div class="fbox-key">\[ \omega^2=\omega_p^2+k^2c^2 \]</div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">位相速度・群速度・遮断</div>
+      <div class="deriv">
+        <div class="deriv-title">読み取り</div>
+        <div class="step"><span class="n">1</span>位相速度：\(v_p=\dfrac{\omega}{k}=\dfrac{c}{\sqrt{1-\omega_p^2/\omega^2}}>c\)。（波面の模様の速さなので \(c\) 超えOK。）</div>
+        <div class="step"><span class="n">2</span>群速度：\(v_g=\dfrac{d\omega}{dk}=c\sqrt{1-\omega_p^2/\omega^2}<c\)。（エネルギー・情報の速さ。）両者の積は
+        \[ v_pv_g=c^2 \]</div>
+        <div class="step"><span class="n">3</span>伝搬条件：\(k^2>0\iff\omega>\omega_p\)。\(\omega<\omega_p\) では \(k\) が純虚数となり波は指数減衰（エバネッセント）→ <strong>遮断・反射</strong>。</div>
+      </div>
+      <div class="why">プラズマの電子が電磁波の電場に追随できる（\(\omega<\omega_p\)）と、電子が場を打ち消して波を締め出す。追随できない高周波（\(\omega>\omega_p\)）は素通り。電離層がAMラジオ（低周波）を反射し、FM・衛星通信（高周波）を通すのはこれ。密度を測る「プラズマの鏡」としても使える（反射計）。</div>
+    </div>
+  </div>
+</div>
+<!-- ============ CH10 ============ -->
+<div class="chapter" id="c10">
+  <div class="chapter-header">10. 理想MHDと電磁流体波動</div>
+  <div class="chapter-body">
+    <div class="sec">
+      <div class="sec-label">MHD方程式系</div>
+      <div class="goal">プラズマを1つの導電性流体として記述する方程式系を揃え、そこから音波とAlfvén波を導く。</div>
+      <div class="fbox">\[ \partial_t\rho+\nabla\cdot(\rho\boldsymbol{U})=0\ \text{（連続）},\qquad \rho\Big(\partial_t+\boldsymbol{U}\cdot\nabla\Big)\boldsymbol{U}=-\nabla p+\boldsymbol{j}\times\boldsymbol{B}\ \text{（運動量）} \]</div>
+      <div class="fbox">\[ \frac{d}{dt}\big(p\rho^{-\gamma}\big)=0\ \text{（断熱状態方程式）},\qquad \boldsymbol{E}+\boldsymbol{U}\times\boldsymbol{B}=\eta\boldsymbol{j}\ \text{（オームの法則）} \]</div>
+      <div class="note">理想MHD＝\(\eta\to0\)。電場は \(\boldsymbol{E}=-\boldsymbol{U}\times\boldsymbol{B}\) で流体速度に従属する。</div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">誘導方程式と磁束凍結</div>
+      <div class="deriv">
+        <div class="deriv-title">導出：誘導方程式</div>
+        <div class="step"><span class="n">1</span>ファラデー \(\partial_t\boldsymbol{B}=-\nabla\times\boldsymbol{E}\) に、オームの法則 \(\boldsymbol{E}=\eta\boldsymbol{j}-\boldsymbol{U}\times\boldsymbol{B}\) と \(\boldsymbol{j}=\frac{1}{\mu_0}\nabla\times\boldsymbol{B}\) を代入：
+        \[ \partial_t\boldsymbol{B}=\nabla\times(\boldsymbol{U}\times\boldsymbol{B})-\frac{\eta}{\mu_0}\nabla\times(\nabla\times\boldsymbol{B}) \]</div>
+        <div class="step"><span class="n">2</span>\(\nabla\times(\nabla\times\boldsymbol{B})=\nabla(\nabla\cdot\boldsymbol{B})-\nabla^2\boldsymbol{B}=-\nabla^2\boldsymbol{B}\)（\(\nabla\cdot\boldsymbol{B}=0\)）：</div>
+      </div>
+      <div class="fbox-key">\[ \partial_t\boldsymbol{B}=\underbrace{\nabla\times(\boldsymbol{U}\times\boldsymbol{B})}_{\text{移流（凍結）}}+\underbrace{\frac{\eta}{\mu_0}\nabla^2\boldsymbol{B}}_{\text{拡散（散逸）}} \]</div>
+      両項の比が<strong>磁気レイノルズ数</strong> \(R_m\sim\mu_0UL/\eta\)。
+      <div class="two-col">
+        <div class="sub-card"><div class="label">\(R_m\ll1\)：拡散支配</div>磁場は時間 \(\tau_\eta=\mu_0L^2/\eta\) で染み出し・減衰する。実験室の小さい冷たいプラズマ。</div>
+        <div class="sub-card"><div class="label">\(R_m\to\infty\)：理想MHD</div>移流のみ。流体とともに動く任意の面を貫く磁束 \(\Phi=\int\boldsymbol{B}\cdot d\boldsymbol{S}\) が保存（下で証明）。磁力線がプラズマに<strong>凍りつく</strong>。</div>
+      </div>
+      <div class="deriv">
+        <div class="deriv-title">証明：磁束保存 \(d\Phi/dt=0\)</div>
+        <div class="step"><span class="n">1</span>磁束の変化＝「\(\boldsymbol{B}\) 自身の時間変化」＋「面が動いて掃く分」：
+        \[ \frac{d\Phi}{dt}=\int_S\partial_t\boldsymbol{B}\cdot d\boldsymbol{S}-\oint_C(\boldsymbol{U}\times\boldsymbol{B})\cdot d\boldsymbol{l} \]</div>
+        <div class="step"><span class="n">2</span>周回積分をストークスの定理で面積分に直す：\(\oint(\boldsymbol{U}\times\boldsymbol{B})\cdot d\boldsymbol{l}=\int_S\nabla\times(\boldsymbol{U}\times\boldsymbol{B})\cdot d\boldsymbol{S}\)。</div>
+        <div class="step"><span class="n">3</span>まとめると
+        \[ \frac{d\Phi}{dt}=\int_S\Big[\partial_t\boldsymbol{B}-\nabla\times(\boldsymbol{U}\times\boldsymbol{B})\Big]\cdot d\boldsymbol{S}=0\quad(\text{理想MHDの誘導方程式より}) \]</div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">磁気圧と磁気張力</div>
+      ローレンツ力を恒等式で分解する：
+      <div class="fbox-key">\[ \frac{1}{\mu_0}(\nabla\times\boldsymbol{B})\times\boldsymbol{B}=\underbrace{\frac{1}{\mu_0}(\boldsymbol{B}\cdot\nabla)\boldsymbol{B}}_{\text{磁気張力}}-\underbrace{\nabla\Big(\frac{B^2}{2\mu_0}\Big)}_{\text{磁気圧}} \]</div>
+      <div class="why">磁気圧＝磁場の強い所から弱い所へ押す等方的な圧力。磁気張力＝曲がった磁力線をまっすぐに戻そうとする力（ゴムひも）。曲率ベクトル \((\boldsymbol{b}\cdot\nabla)\boldsymbol{b}\) に比例し、第5章の遠心力と表裏一体。Alfvén波の復元力はこの張力。</div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">線形化とMHD波動</div>
+      一様背景 \(\rho_0,p_0,\boldsymbol{B}_0=B_0\boldsymbol{e}_z\)、\(\boldsymbol{U}_0=0\) のまわりで揺らぎを線形化：
+      <div class="fbox">\[ \partial_t\tilde\rho+\rho_0\nabla\cdot\tilde{\boldsymbol{U}}=0,\qquad \rho_0\partial_t\tilde{\boldsymbol{U}}=-\nabla\tilde p+\frac{1}{\mu_0}(\nabla\times\tilde{\boldsymbol{B}})\times\boldsymbol{B}_0 \]</div>
+      <div class="fbox">\[ \partial_t\tilde p=-\gamma p_0\nabla\cdot\tilde{\boldsymbol{U}},\qquad \partial_t\tilde{\boldsymbol{B}}=\nabla\times(\tilde{\boldsymbol{U}}\times\boldsymbol{B}_0) \]</div>
+      <div class="deriv">
+        <div class="deriv-title">導出A：音波（\(\boldsymbol{B}_0\to0\) の極限）</div>
+        <div class="step"><span class="n">1</span>運動量式は \(\rho_0\partial_t\tilde{\boldsymbol{U}}=-\nabla\tilde p\)。発散をとる：\(\rho_0\partial_t(\nabla\cdot\tilde{\boldsymbol{U}})=-\nabla^2\tilde p\)。</div>
+        <div class="step"><span class="n">2</span>状態方程式 \(\partial_t\tilde p=-\gamma p_0\nabla\cdot\tilde{\boldsymbol{U}}\) をもう一度時間微分して代入：
+        \[ \partial_t^2\tilde p=\frac{\gamma p_0}{\rho_0}\nabla^2\tilde p \qquad\Rightarrow\qquad C_s=\sqrt{\frac{\gamma p_0}{\rho_0}} \]
+        復元力は圧力（熱運動）。</div>
+      </div>
+      <div class="deriv">
+        <div class="deriv-title">導出B：Alfvén波（\(T\to0\)・非圧縮）</div>
+        <div class="step"><span class="n">1</span>圧力を捨て、\(z\) 方向に伝搬する横揺らぎ（\(\tilde{\boldsymbol{U}},\tilde{\boldsymbol{B}}\perp\boldsymbol{e}_z\)、\(\partial_z\) のみ）を考える。誘導方程式は
+        \[ \partial_t\tilde{\boldsymbol{B}}=B_0\partial_z\tilde{\boldsymbol{U}} \]</div>
+        <div class="step"><span class="n">2</span>運動量式のローレンツ力は張力項だけが効き
+        \[ \rho_0\partial_t\tilde{\boldsymbol{U}}=\frac{B_0}{\mu_0}\partial_z\tilde{\boldsymbol{B}} \]</div>
+        <div class="step"><span class="n">3</span>2式を組み合わせると波動方程式：
+        \[ \partial_t^2\tilde{\boldsymbol{B}}=\frac{B_0^2}{\mu_0\rho_0}\partial_z^2\tilde{\boldsymbol{B}} \]</div>
+      </div>
+      <div class="fbox-key">\[ C_A=\frac{B_0}{\sqrt{\mu_0\rho_0}} \qquad\text{（Alfvén速度）} \]</div>
+      <div class="why">Alfvén波＝磁力線という「質量の付いたゴムひも」の横波。張力 \(B_0^2/\mu_0\)、線密度 \(\rho_0\) の弦の波の速さ \(\sqrt{\text{張力}/\text{密度}}\) と同じ形。プラズマに凍りついた磁力線をはじくと、この速さで振動が磁力線に沿って伝わる。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CH10b ============ -->
+<div class="chapter" id="c10b">
+  <div class="chapter-header">10-2. 不安定性（交換型・Rayleigh–Taylor型）</div>
+  <div class="chapter-body">
+    <div class="sec">
+      <div class="sec-label">ω が複素数になるとき</div>
+      <div class="goal">分散関係の解 \(\omega\) が複素数になると揺らぎが自発的に成長する。その条件を最小モデルで導く。</div>
+      \(\omega=\omega_r+i\gamma\) と書くと \(e^{-i\omega t}=e^{-i\omega_r t}\,e^{\gamma t}\)。
+      <div class="two-col">
+        <div class="sub-card"><div class="label">\(\gamma<0\)</div>振幅が指数減衰。安定（ランダウ減衰はこちら）。</div>
+        <div class="sub-card"><div class="label">\(\gamma>0\)</div>外力なしで振幅が指数成長。<strong>不安定</strong>。</div>
+      </div>
+      <div class="why">イメージはドレッシングの瓶。軽い油が上なら安定、振って重い水が上に来ると、重い流体と軽い流体が「位置を交換」して落ち着こうとする＝交換型不安定性（Rayleigh–Taylor）。</div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">成長率の導出</div>
+      設定：重力 \(\boldsymbol{g}=-g\boldsymbol{e}_z\)、密度成層 \(\rho_0(z)\)、非圧縮流体。
+      <div class="deriv">
+        <div class="deriv-title">導出：線形化 → 行列 → 成長率</div>
+        <div class="step"><span class="n">1</span>基礎方程式：連続 \(\partial_t\rho+\nabla\cdot(\rho\boldsymbol{u})=0\)、運動量 \(\rho(\partial_t+\boldsymbol{u}\cdot\nabla)\boldsymbol{u}=-\nabla p+\rho\boldsymbol{g}\)、非圧縮 \(\nabla\cdot\boldsymbol{u}=0\)。</div>
+        <div class="step"><span class="n">2</span>\(\rho=\rho_0(z)+\tilde\rho,\ \boldsymbol{u}=\tilde{\boldsymbol{u}}\) で線形化。連続の式（非圧縮を使うと移流形）：
+        \[ \partial_t\tilde\rho+\tilde u_z\,\rho_0'=0\qquad(\rho_0'\equiv d\rho_0/dz) \]
+        運動量の \(z\) 成分（圧力揺らぎを消した最簡形）：
+        \[ \rho_0\,\partial_t\tilde u_z=-\tilde\rho\,g \]</div>
+        <div class="step"><span class="n">3</span>フーリエ化 \(\tilde\rho,\tilde u_z\propto e^{-i\omega t+ikx}\)：
+        \[ -i\omega\rho_k+\rho_0'u_k=0,\qquad -i\omega u_k+\frac{g}{\rho_0}\rho_k=0 \]
+        行列にして非自明解の条件（行列式＝0）：
+        \[ (-i\omega)^2-\frac{g\rho_0'}{\rho_0}=0 \]</div>
+      </div>
+      <div class="fbox-key">\[ \omega=\sqrt{-\frac{\rho_0'\,g}{\rho_0}} \]</div>
+      <div class="two-col">
+        <div class="sub-card"><div class="label">\(\rho_0'<0\)（重が下）</div>根号の中身が正 → \(\omega\) 実数 → 振動（内部重力波）。安定。</div>
+        <div class="sub-card"><div class="label">\(\rho_0'>0\)（重が上）</div>根号の中身が負 → \(\omega=i\sqrt{\rho_0'g/\rho_0}\) 純虚数 → \(e^{\gamma t}\) で成長。不安定。</div>
+      </div>
+      <div class="why">プラズマでは実際の重力の代わりに、曲がった磁場の遠心力（第5章）が「実効重力」を演じる。磁場の曲率が悪い側（凸側）に密度勾配があると、まったく同じ機構で交換型不安定性が起こる。成長の非線形段階では水と油が混ざる＝プラズマでは乱流輸送になる。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CH11 ============ -->
+<div class="chapter" id="c11">
+  <div class="chapter-header">11. MHD平衡・磁束面・Grad-Shafranov方程式</div>
+  <div class="chapter-body">
+    <div class="sec">
+      <div class="sec-label">平衡条件と磁束面</div>
+      <div class="goal">静的（\(\boldsymbol{U}=0,\ \partial_t=0\)）なプラズマの釣り合いを記述し、圧力が「磁束面」に乗ることを示す。</div>
+      運動量方程式で残るのは：
+      <div class="fbox-key">\[ \nabla p=\boldsymbol{j}\times\boldsymbol{B} \]</div>
+      <div class="deriv">
+        <div class="deriv-title">導出：磁束面の存在</div>
+        <div class="step"><span class="n">1</span>両辺に \(\boldsymbol{B}\cdot\)：右辺は \(\boldsymbol{B}\cdot(\boldsymbol{j}\times\boldsymbol{B})=0\)（外積は両方に垂直）。よって
+        \[ \boldsymbol{B}\cdot\nabla p=0 \]
+        磁力線に沿って圧力は一定＝磁力線は等圧面上にある。</div>
+        <div class="step"><span class="n">2</span>同様に \(\boldsymbol{j}\cdot\)：\(\boldsymbol{j}\cdot\nabla p=0\)。電流線も等圧面上。</div>
+        <div class="step"><span class="n">3</span>磁力線と電流線が張る等圧面が入れ子のトーラス状に並ぶ。これを<strong>磁束面</strong>と呼び、ラベル \(\Psi\) で番号付けて \(p=p(\Psi)\)。</div>
+      </div>
+      <div class="deriv">
+        <div class="deriv-title">導出：垂直電流（反磁性電流）</div>
+        <div class="step"><span class="n">1</span>平衡式に \(\boldsymbol{B}\times\) を左から作用：
+        \[ \boldsymbol{B}\times\nabla p=\boldsymbol{B}\times(\boldsymbol{j}\times\boldsymbol{B})=B^2\boldsymbol{j}-(\boldsymbol{j}\cdot\boldsymbol{B})\boldsymbol{B}=B^2\boldsymbol{j}_\perp \]</div>
+        <div class="step"><span class="n">2</span>よって磁場に垂直な電流は圧力勾配が決める：
+        \[ \boldsymbol{j}_\perp=\frac{\boldsymbol{B}\times\nabla p}{B^2} \]</div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">Grad–Shafranov方程式（軸対称平衡）</div>
+      <div class="deriv">
+        <div class="deriv-title">導出の方針（トカマク）</div>
+        <div class="step"><span class="n">1</span>軸対称（\(\partial_\phi=0\)）の円筒座標 \((r,\phi,z)\) で、ポロイダル磁場を磁束関数 \(\Psi=rA_\phi\) で表す：
+        \[ B_r=-\frac{1}{r}\partial_z\Psi,\qquad B_z=\frac{1}{r}\partial_r\Psi \]
+        （こう置くと \(\nabla\cdot\boldsymbol{B}=0\) が自動で満たされる。）トロイダル磁場は \(rB_\phi=f(\Psi)\)。</div>
+        <div class="step"><span class="n">2</span>\(p=p(\Psi),\ f=f(\Psi)\)（磁束面関数）であることを使い、平衡式 \(\nabla p=\boldsymbol{j}\times\boldsymbol{B}\) の \(r\) 成分を \(\Psi\) で書き直す。</div>
+        <div class="step"><span class="n">3</span>整理すると \(\Psi\) の2階楕円型方程式：</div>
+      </div>
+      <div class="fbox-key">\[ \Delta^*\Psi=-\mu_0r^2\frac{dp}{d\Psi}-f\frac{df}{d\Psi},\qquad \Delta^*\Psi\equiv r\,\partial_r\Big(\frac{1}{r}\partial_r\Psi\Big)+\partial_z^2\Psi \]</div>
+      <div class="why">これがトカマク平衡の設計方程式。\(p(\Psi)\) と \(f(\Psi)\)（自由に選べる2関数）と境界条件（コイル配置）を与えて解けば、磁束面の形＝プラズマの断面形状が決まる。実験の平衡再構成・装置設計はこの方程式を解いている。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CH12 ============ -->
+<div class="chapter" id="c12">
+  <div class="chapter-header">12. 閉じ込め配位（トカマク／ヘリカル）</div>
+  <div class="chapter-body">
+    <div class="sec">
+      <div class="sec-label">なぜ単純なドーナツではだめか</div>
+      <div class="goal">第5章のトロイダルドリフトが引き起こす問題と、その解決（回転変換）を理解する。</div>
+      <div class="deriv">
+        <div class="deriv-title">破綻のシナリオ</div>
+        <div class="step"><span class="n">1</span>トーラス磁場は内側ほど強く（\(B\propto1/R\)）、磁力線は曲がっている → \(\nabla B\)・曲率ドリフトが働く。</div>
+        <div class="step"><span class="n">2</span>ドリフトは \(1/q\) 型：イオンは上へ・電子は下へ（向きは磁場の向き次第）分離 → 上下に電荷がたまり、縦方向の電場 \(\boldsymbol{E}\) が生じる。</div>
+        <div class="step"><span class="n">3</span>この \(\boldsymbol{E}\) と トロイダル磁場の \(\boldsymbol{E}\times\boldsymbol{B}\) ドリフトは<strong>外向き</strong>：プラズマ全体が外壁へ吹き飛ぶ。閉じ込め失敗。</div>
+      </div>
+      <div class="why">解決のアイデア：磁力線を<strong>ひねって</strong>（回転変換）、1本の磁力線がトーラスの上側と下側を交互に通るようにする。すると上にたまった電荷と下にたまった電荷が磁力線に沿って（電子がスルスル走って）短絡され、電場が立たない → 外向きドリフトが止まる。</div>
+      <div class="two-col">
+        <div class="sub-card"><div class="label">トカマク</div>プラズマ自身にトロイダル電流を流し、その電流が作るポロイダル磁場でひねる。軸対称で作りやすいが、電流駆動が必要（定常化が課題）。</div>
+        <div class="sub-card"><div class="label">ヘリカル（ステラレータ）</div>外部のねじれたコイルだけでひねりを作る。プラズマ電流不要で定常運転向きだが、コイルが立体的で複雑。</div>
+      </div>
+      <div class="note">用語：トロイダル方向＝ドーナツの長い一周。ポロイダル方向＝断面を回る短い一周。両者の合成で磁力線はらせんを描き、磁束面（第11章）を織り上げる。</div>
+    </div>
+  </div>
+</div>
+<!-- ============ CH13 ============ -->
+<div class="chapter" id="c13">
+  <div class="chapter-header">13. ドリフト波と Hasegawa–Wakatani モデル（前編：セットアップとイオン応答）</div>
+  <div class="chapter-body">
+    <div class="sec">
+      <div class="sec-label">普遍不安定性という問題設定</div>
+      <div class="goal">密度勾配がある限り回避できない（＝普遍的な）ドリフト波不安定性を、二流体モデルから閉じた方程式系として導く。</div>
+      対象は低周波（\(\omega\ll\omega_{ci}\)）・小スケール（\(k\rho_i\sim O(1)\)、\(k^{-1}\sim\)mm）の静電揺らぎ。座標：\(\boldsymbol{B}=B_0\boldsymbol{e}_z\)（静電的：\(\boldsymbol{E}=-\nabla\phi\)）、背景密度勾配は \(x\) 方向 \(n_0(x)\)。
+      <div class="fbox">\[ \text{電荷中性 } n_e=n_i=n,\qquad n=n_0(x)+\tilde n,\quad \boldsymbol{u}_e=\tilde{\boldsymbol{u}}_e,\quad \boldsymbol{u}_i=\tilde{\boldsymbol{u}}_i \]</div>
+      二流体方程式（電子には並行方向のみ衝突項）：
+      <div class="fbox">\[ \partial_t n+\nabla\cdot(n\boldsymbol{u}_e)=0\ \text{①},\qquad \partial_t n+\nabla\cdot(n\boldsymbol{u}_i)=0\ \text{②} \]</div>
+      <div class="fbox">\[ nm_e\frac{d\boldsymbol{u}_e}{dt}=-\nabla p_e-en(\boldsymbol{E}+\boldsymbol{u}_e\times\boldsymbol{B})-m_en\nu\,\boldsymbol{u}_{e\parallel}\ \text{③},\qquad nm_i\frac{d\boldsymbol{u}_i}{dt}=-\nabla p_i+en(\boldsymbol{E}+\boldsymbol{u}_i\times\boldsymbol{B})\ \text{④} \]</div>
+      <div class="note">仮定：電子は等温 \(p_e=nT\)、イオンは冷たい \(p_i=nT_i=0\)。\(\nu\)＝電子‐イオン衝突周波数。</div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">イオン応答：摂動展開で分極ドリフトまで</div>
+      <div class="deriv">
+        <div class="deriv-title">導出：④の摂動展開</div>
+        <div class="step"><span class="n">1</span>イオン速度をジャイロ＋ドリフトに分け \(\boldsymbol{u}_i=\boldsymbol{u}_{ig}+\boldsymbol{u}_{id}\)、ドリフト部分を小パラメータ \(\varepsilon\sim\frac{1}{\omega_{ci}}\frac{d}{dt}\ll1\) で展開：\(\boldsymbol{u}_{id}=\boldsymbol{u}_{id}^{(0)}+\varepsilon\boldsymbol{u}_{id}^{(1)}+\cdots\)。④に代入して次数ごとに揃える。</div>
+        <div class="step"><span class="n">2</span>\(\varepsilon^0\)（力の釣り合い）：\(0=-e\nabla\phi+e\,\boldsymbol{u}_{id}^{(0)}\times\boldsymbol{B}\)。\(\boldsymbol{B}\times\) して三重積を展開すると
+        \[ 0=-\nabla\phi\times\boldsymbol{B}-B^2\boldsymbol{u}_{i\perp}^{(0)} \quad\Rightarrow\quad \boldsymbol{u}_i^{(0)}=\frac{1}{B}\boldsymbol{e}_z\times\nabla\phi\quad(E\times B\ \text{ドリフト}) \]</div>
+        <div class="step"><span class="n">3</span>\(\varepsilon^1\)（慣性の効果）：\(m_i\frac{d}{dt}\boldsymbol{u}_i^{(0)}=e\,\boldsymbol{u}_{id}^{(1)}\times\boldsymbol{B}\)。左辺に \(\boldsymbol{u}_i^{(0)}=\frac1B\boldsymbol{e}_z\times\nabla\phi\) を入れ、同様に解くと
+        \[ \boldsymbol{u}_i^{(1)}=-\frac{m_i}{eB^2}\nabla_\perp\dot\phi\quad(\text{分極ドリフト}) \]</div>
+      </div>
+      <div class="fbox-key">\[ \boldsymbol{u}_i\simeq\frac{1}{B}\boldsymbol{e}_z\times\nabla\phi-\frac{m_i}{eB^2}\nabla_\perp\dot\phi \]</div>
+      <div class="why">\(E\times B\) は電子と共通なので電流を作らない。電流（したがって電荷のやり取り＝波の駆動）を担うのは、イオンだけが持つ分極ドリフト。ここに \(m_i\) が入るから「イオンの慣性」がドリフト波の実体。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CH13b ============ -->
+<div class="chapter" id="c13b">
+  <div class="chapter-header">13-2. 電子応答・電流保存・Hasegawa–Wakatani方程式と分散関係（後編）</div>
+  <div class="chapter-body">
+    <div class="sec">
+      <div class="sec-label">電子応答（垂直と並行）</div>
+      <div class="deriv">
+        <div class="deriv-title">導出：③の各方向（\(m_e/m_i\to0\) で慣性無視）</div>
+        <div class="step"><span class="n">1</span><strong>垂直方向</strong>：\(0=-T\nabla_\perp n+en\nabla_\perp\phi-en\,\boldsymbol{u}_e\times\boldsymbol{B}\)。\(en\) で割り \(\frac1n\nabla n=\nabla\ln n\equiv\nabla N\)：
+        \[ \boldsymbol{u}_{e\perp}=\frac{T}{eB}\,\boldsymbol{e}_z\times\nabla_\perp\Big(\frac{e\phi}{T}-N\Big) \]
+        （\(E\times B\)＋反磁性ドリフトをまとめた形。）</div>
+        <div class="step"><span class="n">2</span><strong>並行方向</strong>：\(0=-T\nabla_\parallel n+en\nabla_\parallel\phi-m_en\nu\,u_{e\parallel}\)。解いて
+        \[ u_{e\parallel}=\frac{T}{m_e\nu}\nabla_\parallel\Big(\frac{e\phi}{T}-N\Big) \]</div>
+      </div>
+      <div class="why">両方向とも「\(\frac{e\phi}{T}-N\)」だけで駆動される。この量は電子がボルツマン平衡 \(n\propto e^{e\phi/T}\)（すなわち \(N=e\phi/T\)）からどれだけズレているかの指標。衝突 \(\nu\) が有限だと並行方向の応答が一瞬遅れ、その<strong>位相遅れ（非断熱性）</strong>が波を成長させるエネルギー経路になる。</div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">閉じた方程式系（Hasegawa–Wakatani）</div>
+      <div class="deriv">
+        <div class="deriv-title">導出：2本の発展方程式</div>
+        <div class="step"><span class="n">1</span><strong>電流保存</strong>：②−① より \(\nabla\cdot\boldsymbol{j}=0\)（\(\boldsymbol{j}=en(\boldsymbol{u}_i-\boldsymbol{u}_e)\)）。垂直電流＝イオン分極ドリフト、並行電流＝電子の並行流。発散をとって整理すると
+        \[ \frac{m_i}{eB^2}\frac{d}{dt}\nabla_\perp^2\phi=\frac{T}{m_e\nu}\nabla_\parallel^2\Big(\frac{e\phi}{T}-N\Big)\qquad\text{（渦度方程式）} \]
+        （左辺 \(\nabla_\perp^2\phi\) は \(E\times B\) 流の渦度。）</div>
+        <div class="step"><span class="n">2</span><strong>電子の連続の式</strong>：①に \(\boldsymbol{u}_e\) を代入。\(\frac1n\partial_tn=\partial_tN\) と \(E\times B\) 移流を使うと
+        \[ \frac{\partial N}{\partial t}+\frac{1}{B}\boldsymbol{e}_z\times\nabla\phi\cdot\nabla N=\frac{T}{m_e\nu}\nabla_\parallel^2\Big(\frac{e\phi}{T}-N\Big)\qquad\text{（密度方程式）} \]</div>
+        <div class="step"><span class="n">3</span>未知数は \(\phi\) と \(N=\ln n\) の2つ、方程式も2本 → <strong>閉じた</strong>。これが Hasegawa–Wakatani モデル。右辺（結合項）の係数 \(D\equiv T/m_e\nu\) が2本を結ぶ。</div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="sec-label">線形化と分散関係</div>
+      <div class="deriv">
+        <div class="deriv-title">導出：ドリフト波の分散関係</div>
+        <div class="step"><span class="n">1</span>\(N=N_0(x)+\tilde N,\ \phi=\tilde\phi\)（\(\nabla N_0=N_0'\boldsymbol{e}_x\)）で線形化：
+        \[ \frac{\partial\tilde N}{\partial t}-\frac{N_0'}{B}\frac{\partial\tilde\phi}{\partial y}=D\nabla_\parallel^2\Big(\frac{e\tilde\phi}{T}-\tilde N\Big),\qquad \frac{m_i}{eB^2}\frac{\partial}{\partial t}\nabla_\perp^2\tilde\phi=D\nabla_\parallel^2\Big(\frac{e\tilde\phi}{T}-\tilde N\Big) \]</div>
+        <div class="step"><span class="n">2</span>フーリエ化 \(\propto e^{-i\omega t+ik_xx+ik_yy+ik_zz}\)（\(\partial_t\to-i\omega,\ \nabla_\parallel^2\to-k_\parallel^2,\ \nabla_\perp^2\to-k_\perp^2\)）：
+        \[ -i\omega N_k-\frac{ik_yN_0'}{B}\phi_k=-Dk_\parallel^2\Big(\frac{e\phi_k}{T}-N_k\Big) \]
+        \[ \frac{m_i}{eB^2}(-i\omega)(-k_\perp^2\phi_k)=-Dk_\parallel^2\Big(\frac{e\phi_k}{T}-N_k\Big) \]</div>
+        <div class="step"><span class="n">3</span>2式から \(N_k\) を消去すると \(\omega\) の2次方程式（分散関係）。ドリフト周波数 \(\omega_*\equiv\dfrac{k_yTN_0'}{eB}\)、\(\rho_s^2\equiv\dfrac{m_iT}{e^2B^2}\) とおくと、<strong>断熱極限</strong>（\(Dk_\parallel^2\to\infty\)、電子が即座にボルツマン応答）で
+        \[ \omega\simeq\frac{\omega_*}{1+k_\perp^2\rho_s^2}\qquad\text{（ドリフト波）} \]</div>
+        <div class="step"><span class="n">4</span>\(Dk_\parallel^2\) が<strong>有限</strong>だと、電子応答の位相遅れにより \(\omega\) に正の虚部 \(\gamma>0\) が現れる。\(N_0'\neq0\)（勾配あり）の限り \(\omega_*\neq0\) なので、この成長は避けられない ＝ <strong>普遍（抵抗性ドリフト波）不安定性</strong>。</div>
+      </div>
+      <div class="why">全体の物語：密度勾配（自由エネルギー）→ ドリフト波が立つ → 衝突による電子の位相遅れで波が育つ → 非線形段階で乱流化し、粒子・熱を外へ運ぶ（異常輸送）。トカマク周辺輸送の最重要モデルがこの Hasegawa–Wakatani。第1章の単粒子ドリフトから始めた話が、ここで乱流輸送まで一本につながる。</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  数値係数・符号は規格化や座標の取り方で変わり得ます。講義の記法と異なる箇所は講義を正としてください。<br>
+  <a class="backtop" href="#top">▲ 目次へ戻る</a>
+</footer>
+</div>
+</body>
+</html>
